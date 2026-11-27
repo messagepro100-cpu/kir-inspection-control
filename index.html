@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Реестр объектов инспекции</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container">
+      <p>ТОО «Качество и Результат»</p>
+      <h1>Реестр объектов инспекции</h1>
+    </div>
+  </header>
+  <main class="container">
+    <section aria-labelledby="add-title">
+      <h2 id="add-title">Добавить объект</h2>
+      <form id="inspection-form" novalidate>
+        <label>Заводской или регистрационный номер
+          <input name="registration" required aria-describedby="registration-error">
+          <span id="registration-error" class="error"></span>
+        </label>
+        <label>Категория оборудования
+          <select name="category" required aria-describedby="category-error">
+            <option value="">Выберите категорию</option>
+            <option>Лифт</option>
+            <option>Эскалатор</option>
+            <option>Траволатор</option>
+            <option>Подъёмник</option>
+            <option>Канатная дорога</option>
+            <option>Аттракцион</option>
+            <option>Оборудование детской площадки</option>
+          </select>
+          <span id="category-error" class="error"></span>
+        </label>
+        <label>Дата инспекции
+          <input name="date" placeholder="ДД.ММ.ГГ" inputmode="numeric" required aria-describedby="date-error">
+          <span id="date-error" class="error"></span>
+        </label>
+        <label>Выявленные несоответствия
+          <input name="count" inputmode="numeric" required aria-describedby="count-error">
+          <span id="count-error" class="error"></span>
+        </label>
+        <button type="submit">Добавить в реестр</button>
+      </form>
+      <p id="status" role="status"></p>
+    </section>
+    <section aria-labelledby="registry-title">
+      <h2 id="registry-title">Объекты</h2>
+      <p id="empty">В реестре пока нет объектов.</p>
+      <ul id="registry" class="registry" aria-label="Добавленные объекты"></ul>
+    </section>
+  </main>
+</body>
+</html>
