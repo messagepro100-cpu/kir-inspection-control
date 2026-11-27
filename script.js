@@ -1,7 +1,14 @@
 "use strict";
 
 const storageKey = "kir.inspections";
+const inspectorsKey = "kir.inspectors";
 const form = document.querySelector("#inspection-form");
+const inspectorSelect = form.elements.namedItem("inspector");
+const inspectorError = document.querySelector("#inspector-error");
+const inspectorsForm = document.querySelector("#inspectors-form");
+const inspectorName = inspectorsForm.elements.namedItem("name");
+const inspectorsList = document.querySelector("#inspectors-list");
+const inspectorsStatus = document.querySelector("#inspectors-status");
 const registry = document.querySelector("#registry");
 const empty = document.querySelector("#empty");
 const status = document.querySelector("#status");
@@ -22,8 +29,139 @@ const fields = [
   ["registration", "Заводской или регистрационный номер"],
   ["category", "Категория оборудования"],
   ["date", "Дата инспекции"],
+  ["inspector", "ФИО инспектора"],
   ["count", "Несоответствия"],
 ];
+
+function showInspectorsStatus(message, isError = false) {
+  inspectorsStatus.classList.toggle("error", isError);
+  inspectorsStatus.hidden = !message;
+  inspectorsStatus.textContent = message;
+}
+
+function readInspectors() {
+  const raw = localStorage.getItem(inspectorsKey);
+  if (raw === null) return [];
+
+  const names = JSON.parse(raw);
+  if (!Array.isArray(names) || !names.every((name) =>
+    typeof name === "string" && name !== "" && name === name.trim()
+  ) || new Set(names).size !== names.length) {
+    throw new SyntaxError();
+  }
+  return names;
+}
+
+function renderInspectors(names) {
+  const selected = inspectorSelect.value;
+  inspectorSelect.replaceChildren(
+    new Option("Выберите инспектора", "", true),
+    ...names.map((name) => new Option(name, name)),
+  );
+  inspectorSelect.value = names.includes(selected) ? selected : "";
+  const needsInspector = names.length === 0;
+  inspectorError.textContent = needsInspector ? "Добавьте инспектора в разделе «Инспекторы»." : "";
+  inspectorSelect.removeAttribute("aria-invalid");
+
+  inspectorsList.replaceChildren();
+  return names.map((name) => {
+    const item = document.createElement("li");
+    const editor = document.createElement("form");
+    editor.noValidate = true;
+    const label = document.createElement("label");
+    label.textContent = "ФИО инспектора";
+    const input = document.createElement("input");
+    input.value = name;
+    input.required = true;
+    input.setAttribute("aria-describedby", "inspectors-status");
+    label.append(input);
+    const save = document.createElement("button");
+    save.type = "submit";
+    save.textContent = "Сохранить";
+    save.setAttribute("aria-label", `Сохранить изменения для «${name}»`);
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "Удалить";
+    remove.setAttribute("aria-label", `Удалить «${name}»`);
+    editor.append(label, save, remove);
+    item.append(editor);
+    inspectorsList.append(item);
+
+    editor.addEventListener("submit", (event) => {
+      event.preventDefault();
+      updateInspectors(name, input);
+    });
+    remove.addEventListener("click", () => updateInspectors(name));
+    return input;
+  });
+}
+
+function showInspectorsStorageError(error, action) {
+  if (error instanceof SyntaxError) {
+    showInspectorsStatus("Сохранённый список инспекторов повреждён. Восстановите данные списка из резервной копии или откройте приложение в другом профиле браузера.", true);
+    return;
+  }
+  showInspectorsStatus("", true);
+  inspectorsStatus.hidden = false;
+  showStorageError(error, action, inspectorsStatus);
+}
+
+function updateInspectors(previous, input) {
+  const name = input?.value.trim();
+  input?.removeAttribute("aria-invalid");
+  if (input && !name) {
+    showInspectorsStatus("Введите ФИО инспектора.", true);
+    input.setAttribute("aria-invalid", "true");
+    input.focus();
+    return;
+  }
+
+  let names;
+  let index;
+  try {
+    names = readInspectors();
+    index = names.indexOf(previous);
+    if (previous && index === -1) {
+      renderInspectors(names);
+      showInspectorsStatus("Этот вариант уже изменился в другой вкладке.", true);
+      inspectorName.focus();
+      return;
+    }
+    if (name !== previous && names.includes(name)) {
+      showInspectorsStatus("Такой инспектор уже есть в списке.", true);
+      input.setAttribute("aria-invalid", "true");
+      input.focus();
+      return;
+    }
+
+    if (!previous) names.push(name);
+    else if (input) names[index] = name;
+    else names.splice(index, 1);
+    localStorage.setItem(inspectorsKey, JSON.stringify(names));
+  } catch (error) {
+    showInspectorsStorageError(error, "сохранить список инспекторов");
+    return;
+  }
+
+  const inputs = renderInspectors(names);
+  if (!previous) inspectorName.value = "";
+  showInspectorsStatus("Список инспекторов сохранён.");
+  (input && previous ? inputs[index] : inspectorName).focus();
+}
+
+function refreshInspectors() {
+  try {
+    renderInspectors(readInspectors());
+    showInspectorsStatus("");
+  } catch (error) {
+    showInspectorsStorageError(error, "загрузить список инспекторов");
+  }
+}
+
+inspectorsForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  updateInspectors(undefined, inspectorName);
+});
 
 function readRegistry() {
   const raw = localStorage.getItem(storageKey);
@@ -32,7 +170,7 @@ function readRegistry() {
   try {
     const entries = JSON.parse(raw);
     if (Array.isArray(entries) && entries.every((entry) =>
-      entry && fields.every(([key]) => typeof entry[key] === "string")
+      entry && fields.every(([key]) => key === "inspector" || typeof entry[key] === "string")
     )) {
       return { entries };
     }
@@ -72,7 +210,12 @@ function renderObjects(list, entries) {
       const term = document.createElement("dt");
       const value = document.createElement("dd");
       term.textContent = label;
-      value.textContent = key === "date" ? displayDate(entry.date) : entry[key];
+      let content = entry[key];
+      if (key === "date") content = displayDate(content);
+      if (key === "inspector" && (typeof content !== "string" || !content.trim())) {
+        content = "Не указано";
+      }
+      value.textContent = content;
       cell.append(term, value);
       details.append(cell);
     }
@@ -149,7 +292,7 @@ function refreshRegistry() {
 function showStorageError(error, action, output = status) {
   const reasons = {
     SecurityError: "Браузер запретил доступ к локальному хранилищу. Откройте index.html напрямую в браузере и проверьте разрешения на сохранение локальных данных.",
-    QuotaExceededError: "В локальном хранилище браузера нет места для записи.",
+    QuotaExceededError: "В локальном хранилище браузера нет места для записи. Освободите место или откройте приложение в другом профиле браузера.",
   };
   output.textContent = `Не удалось ${action}. ${reasons[error.name] ?? "Ошибка локального хранилища браузера."}`;
   console.error(error);
@@ -248,6 +391,9 @@ form.addEventListener("submit", (event) => {
     registration: entry.registration ? "" : "Введите заводской или регистрационный номер.",
     category: entry.category ? "" : "Выберите категорию.",
     date: inspectionDateKey(entry.date) ? "" : "Введите корректную дату в формате ДД.ММ.ГГ.",
+    inspector: entry.inspector ? "" : inspectorSelect.options.length > 1
+      ? "Выберите инспектора."
+      : "Добавьте инспектора в разделе «Инспекторы».",
     count: /^\d+$/.test(entry.count) ? "" : "Введите целое число от 0.",
   };
 
@@ -271,6 +417,14 @@ form.addEventListener("submit", (event) => {
   entry.count = entry.count.replace(/^0+(?=\d)/, "");
   let entries;
   try {
+    const names = readInspectors();
+    if (!names.includes(entry.inspector)) {
+      renderInspectors(names);
+      inspectorError.textContent = "Выберите инспектора из актуального списка.";
+      inspectorSelect.setAttribute("aria-invalid", "true");
+      inspectorSelect.focus();
+      return;
+    }
     const saved = readRegistry();
     entries = saved.entries;
     if (entries.some((item) => item.registration === entry.registration)) {
@@ -286,7 +440,12 @@ form.addEventListener("submit", (event) => {
     }
     localStorage.setItem(storageKey, JSON.stringify(entries));
   } catch (error) {
-    showStorageError(error, "сохранить объект");
+    if (error instanceof SyntaxError) {
+      status.textContent = "Не удалось сохранить объект. Проверьте список в разделе «Инспекторы».";
+      showInspectorsStorageError(error, "загрузить список инспекторов");
+    } else {
+      showStorageError(error, "сохранить объект");
+    }
     return;
   }
 
@@ -298,6 +457,8 @@ form.addEventListener("submit", (event) => {
 
 window.addEventListener("storage", (event) => {
   if (event.key === storageKey || event.key === null) refreshRegistry();
+  if (event.key === inspectorsKey || event.key === null) refreshInspectors();
 });
 
+refreshInspectors();
 refreshRegistry();

@@ -184,12 +184,14 @@ button:hover { background: #183e5e; }
 .registry dt { color: #3d514a; font-size: .875rem; }
 .registry dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 
+#inspectors-list:not(:empty) { margin-top: 16px; }
+
 #report-result { margin-top: 20px; }
 #report-result p { margin: 0 0 12px; }
 #report-print { margin-top: 16px; }
 
 @media (min-width: 950px) {
-  .registry dl { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .registry dl { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
 @media (max-width: 480px) {

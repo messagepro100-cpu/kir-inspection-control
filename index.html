@@ -61,6 +61,12 @@
           <input name="date" placeholder="ДД.ММ.ГГ" inputmode="numeric" required aria-describedby="date-error">
           <span id="date-error" class="error"></span>
         </label>
+        <label>ФИО инспектора
+          <select name="inspector" required aria-describedby="inspector-error">
+            <option value="">Выберите инспектора</option>
+          </select>
+          <span id="inspector-error" class="error"></span>
+        </label>
         <label>Выявленные несоответствия
           <input name="count" inputmode="numeric" required aria-describedby="count-error">
           <span id="count-error" class="error"></span>
@@ -68,6 +74,17 @@
         <button type="submit">Добавить в реестр</button>
       </form>
       <p id="status" role="status"></p>
+    </section>
+    <section aria-labelledby="inspectors-title">
+      <h2 id="inspectors-title">Инспекторы</h2>
+      <form id="inspectors-form" novalidate>
+        <label>ФИО инспектора
+          <input name="name" required aria-describedby="inspectors-status">
+        </label>
+        <button type="submit">Добавить инспектора</button>
+      </form>
+      <p id="inspectors-status" role="status" hidden></p>
+      <ul id="inspectors-list" class="registry" aria-label="Список инспекторов"></ul>
     </section>
     <section aria-labelledby="registry-title">
       <h2 id="registry-title">Объекты</h2>
