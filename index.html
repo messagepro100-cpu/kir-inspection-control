@@ -9,11 +9,20 @@
 </head>
 <body>
   <header class="masthead">
-    <div class="container">
-      <p>ТОО «Качество и Результат»</p>
-      <h1>Реестр объектов инспекции</h1>
+    <div class="container masthead-inner">
+      <div class="organization">
+        <img class="organization-logo" src="logo.jpg" width="2137" height="1133" alt="">
+        <div>
+          <p class="organization-name">ТОО «Качество и Результат»</p>
+          <p class="organization-role">Инспекционный орган</p>
+          <p class="application-name" lang="en">KIR Inspection Control</p>
+        </div>
+      </div>
     </div>
   </header>
+  <div class="registry-heading">
+    <h1 class="container">Реестр объектов инспекции</h1>
+  </div>
   <main class="container">
     <section aria-labelledby="dashboard-title">
       <h2 id="dashboard-title">Аналитическая панель</h2>
@@ -66,6 +75,10 @@
       <ul id="registry" class="registry" aria-label="Добавленные объекты"></ul>
     </section>
     <section id="report" aria-labelledby="report-title">
+      <div class="organization print-organization">
+        <img class="organization-logo" src="logo.jpg" width="2137" height="1133" alt="">
+        <p class="organization-name">ТОО «Качество и Результат»</p>
+      </div>
       <h2 id="report-title">Сводный отчёт по инспекционной деятельности</h2>
       <form id="report-form" novalidate>
         <label>Начальная дата

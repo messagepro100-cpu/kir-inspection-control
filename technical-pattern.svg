@@ -1,12 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="380" height="150" viewBox="0 0 380 150">
-  <g fill="none" stroke="#b7d5c9" opacity=".22">
-    <path d="M0 25h380M0 75h380M0 125h380M45 0v150M130 0v150M215 0v150M300 0v150" opacity=".45"/>
-    <g stroke-width="2">
-      <path d="m66 35 4-9h12l4 9 9 5 10-1 6 10-6 8v10l6 8-6 10-10-1-9 5-4 9H70l-4-9-9-5-10 1-6-10 6-8V57l-6-8 6-10 10 1z"/>
-      <circle cx="76" cy="62" r="15"/>
-      <path d="M156 111V29h48v82zm7-8V57h34v46m-17 0V57m-9-8 9-9 9 9"/>
-      <circle cx="285" cy="68" r="35"/>
-      <path d="M250 68h70m-35-35v70m-25-60 50 50m0-50-50 50m25-25-20 46m20-46 20 46m-46 0h52"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 220" preserveAspectRatio="xMaxYMid meet">
+  <defs>
+    <linearGradient id="blue-plane">
+      <stop stop-color="#6f96b1" stop-opacity="0"/>
+      <stop offset="1" stop-color="#6f96b1" stop-opacity=".25"/>
+    </linearGradient>
+    <linearGradient id="green-plane" x2="1" y2="1">
+      <stop stop-color="#4b766a" stop-opacity="0"/>
+      <stop offset="1" stop-color="#4b766a" stop-opacity=".19"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#blue-plane)" d="M295 0h525v220H635L540 84Z"/>
+  <path fill="url(#green-plane)" d="m245 220 158-154h201L754 220Z"/>
+  <path fill="url(#blue-plane)" d="m530 0 94 91h196V0Z"/>
+  <g fill="none" stroke="#486c80">
+    <path opacity=".13" d="M325 35h495M426 188h394M545 0l180 220M650 0l170 166M329 220 540 9M786 0v220"/>
+    <g opacity=".26" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Elevator shaft and car -->
+      <path d="M275 172V48h52v124zm6-11V76h40v85zm20-85v85m-9-94 9-9 9 9m-43 105h68"/>
+      <!-- Escalator and steps -->
+      <path d="M344 172h32l67-65h24a6 6 0 0 0 0-12h-26a10 10 0 0 0-7 3l-65 62h-25a6 6 0 0 0 0 12zm33-12h10v-9h9v-9h9v-9h9v-9h9v-9h9m-70 57v10m80-75v75m-87 0h12m67 0h16"/>
+      <!-- Cable and gondola -->
+      <path d="m465 52 177-39M476 49v46m-12 0h24m115-73v61m-12 0h24m-76-47v18l-11 11m11-11 11 11m-27 0h32l-4 20h-24zm3 8h26m-13-8v8"/>
+      <!-- Ferris wheel with cabins -->
+      <circle cx="718" cy="116" r="47"/>
+      <circle cx="718" cy="116" r="40"/>
+      <circle cx="718" cy="116" r="4"/>
+      <path d="M718 69v94m-47-47h94m-80-33 66 66m0-66-66 66m33-29-22 70m22-70 22 70m-56 0h68"/>
+      <rect x="712" y="63" width="12" height="9" rx="2"/>
+      <rect x="665" y="113" width="12" height="9" rx="2"/>
+      <rect x="759" y="113" width="12" height="9" rx="2"/>
+      <rect x="679" y="79" width="12" height="9" rx="2"/>
+      <rect x="745" y="79" width="12" height="9" rx="2"/>
+      <rect x="679" y="146" width="12" height="9" rx="2"/>
+      <rect x="745" y="146" width="12" height="9" rx="2"/>
+    </g>
+    <g opacity=".22" stroke-width="1.6" stroke-linejoin="round">
+      <!-- Meshing gears -->
+      <path d="m549 129 3-8h10l3 8 6 4 8-1 5 9-5 6v8l5 6-5 9-8-1-6 4-3 8h-10l-3-8-6-4-8 1-5-9 5-6v-8l-5-6 5-9 8 1z"/>
+      <circle cx="557" cy="151" r="11"/>
+      <path d="m601 151 2-6h7l2 6 4 3h6l4 6-4 5v5l4 5-4 6h-6l-4 3-2 6h-7l-2-6-4-3h-6l-4-6 4-5v-5l-4-5 4-6h6z"/>
+      <circle cx="607" cy="167" r="7"/>
     </g>
   </g>
 </svg>

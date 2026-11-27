@@ -1,7 +1,7 @@
 :root {
   color-scheme: light;
   font-family: system-ui, sans-serif;
-  color: #17221f;
+  color: #171919;
   background: #e9eeec;
   line-height: 1.5;
 }
@@ -15,13 +15,56 @@ body { margin: 0; }
 }
 
 .masthead {
-  padding-block: 32px;
-  color: #fff;
-  background: #123c31 url("technical-pattern.svg") right top repeat;
-  border-bottom: 4px solid #dc842d;
+  position: relative;
+  background: linear-gradient(90deg, #fffffe max(270px, calc(50% - 290px)), #edf3f5 64%, #c9d8e3);
 }
 
-.masthead p { margin: 0 0 8px; }
+.masthead::before {
+  position: absolute;
+  inset: 0 0 0 max(270px, calc(50% - 290px));
+  background: url("technical-pattern.svg") right center / 100% 100% no-repeat;
+  mask-image: linear-gradient(to right, transparent, #000 35%);
+  content: "";
+}
+
+.masthead-inner {
+  position: relative;
+  padding-block: clamp(24px, 4vw, 50px);
+}
+
+.organization {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.organization-logo {
+  display: block;
+  flex: none;
+  width: clamp(84px, 16vw, 144px);
+  height: auto;
+}
+
+.organization-name { margin: 0; font-weight: 700; }
+.masthead .organization { gap: clamp(16px, 3.5vw, 48px); }
+.masthead .organization-logo { width: clamp(148px, 24vw, 250px); }
+.masthead .organization-name {
+  color: #123c31;
+  font-size: clamp(1rem, 2.3vw, 1.75rem);
+  line-height: 1.25;
+}
+
+.organization-role { margin: 4px 0 0; color: #3d514a; }
+.application-name { margin: 8px 0 0; color: #235278; font-weight: 650; }
+.print-organization { display: none; }
+
+.registry-heading {
+  padding-block: 14px;
+  color: #fff;
+  background: #123c31;
+  border-bottom: 2px solid #dc842d;
+}
+
 h1 { margin: 0; font-size: clamp(1.65rem, 4vw, 2.5rem); line-height: 1.15; }
 h2 { margin: 0 0 16px; font-size: 1.25rem; }
 
@@ -149,15 +192,40 @@ button:hover { background: #183e5e; }
   .registry dl { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
+@media (max-width: 480px) {
+  .masthead { background: linear-gradient(90deg, #fffffe 46%, #d4e0e9); }
+  .masthead::before {
+    inset-inline-start: 46%;
+    background-size: auto 100%;
+    opacity: .55;
+  }
+  .masthead .organization-logo { width: clamp(100px, 38vw, 182px); }
+  .organization-role, .application-name { font-size: .875rem; }
+}
+
 @media print {
   body.printing-report { background: #fff; color: #000; }
   .printing-report .masthead,
+  .printing-report .registry-heading,
   .printing-report main > section:not(#report),
   .printing-report #report-form,
   .printing-report #report-status,
   .printing-report #report-print { display: none; }
   .printing-report main { display: block; width: auto; padding: 0; }
   .printing-report #report { border: 0; padding: 0; }
+  .printing-report .print-organization {
+    display: flex;
+    margin-bottom: 12pt;
+    padding-bottom: 8pt;
+    border-bottom: 1px solid #697b75;
+    break-after: avoid;
+  }
+  .printing-report .organization-logo {
+    width: 30mm;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .printing-report #report-title { break-after: avoid; }
   .printing-report .registry { display: block; }
   .printing-report .registry li {
     break-inside: avoid;
