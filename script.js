@@ -5,6 +5,11 @@ const form = document.querySelector("#inspection-form");
 const registry = document.querySelector("#registry");
 const empty = document.querySelector("#empty");
 const status = document.querySelector("#status");
+const totalObjects = document.querySelector("#total-objects");
+const totalFindings = document.querySelector("#total-findings");
+const affectedObjects = document.querySelector("#affected-objects");
+const chartEmpty = document.querySelector("#chart-empty");
+const categoryChart = document.querySelector("#category-chart");
 const dateInput = form.elements.namedItem("date");
 const fields = [
   ["registration", "Заводской или регистрационный номер"],
@@ -60,6 +65,48 @@ function renderRegistry(entries) {
     item.append(details);
     registry.append(item);
   }
+  renderDashboard(entries);
+}
+
+function renderDashboard(entries) {
+  const categories = new Map();
+  let findings = 0n;
+  let affected = 0;
+  let maxCategoryCount = 0;
+
+  for (const entry of entries) {
+    const categoryCount = (categories.get(entry.category) ?? 0) + 1;
+    categories.set(entry.category, categoryCount);
+    maxCategoryCount = Math.max(maxCategoryCount, categoryCount);
+
+    const count = /^\d+$/.test(entry.count) ? BigInt(entry.count) : 0n;
+    findings += count;
+    if (count > 0n) affected += 1;
+  }
+
+  totalObjects.textContent = entries.length;
+  totalFindings.textContent = findings.toString();
+  affectedObjects.textContent = affected;
+  chartEmpty.hidden = entries.length > 0;
+  categoryChart.hidden = entries.length === 0;
+
+  const bars = [];
+  for (const [category, count] of categories) {
+    const item = document.createElement("li");
+    const label = document.createElement("span");
+    const value = document.createElement("strong");
+    const track = document.createElement("div");
+    const bar = document.createElement("div");
+    label.textContent = category;
+    value.textContent = count;
+    track.className = "chart-track";
+    track.setAttribute("aria-hidden", "true");
+    bar.style.width = `${count / maxCategoryCount * 100}%`;
+    track.append(bar);
+    item.append(label, value, track);
+    bars.push(item);
+  }
+  categoryChart.replaceChildren(...bars);
 }
 
 function refreshRegistry() {
@@ -155,6 +202,10 @@ form.addEventListener("submit", (event) => {
   form.reset();
   status.textContent = "Объект добавлен в реестр.";
   form.elements.namedItem("registration").focus();
+});
+
+window.addEventListener("storage", (event) => {
+  if (event.key === storageKey || event.key === null) refreshRegistry();
 });
 
 refreshRegistry();

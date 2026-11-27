@@ -15,6 +15,19 @@
     </div>
   </header>
   <main class="container">
+    <section aria-labelledby="dashboard-title">
+      <h2 id="dashboard-title">Аналитическая панель</h2>
+      <div aria-live="polite">
+        <dl class="metrics">
+          <div><dt>Объекты инспекции</dt><dd id="total-objects">—</dd></div>
+          <div><dt>Выявленные несоответствия</dt><dd id="total-findings">—</dd></div>
+          <div><dt>Объекты с несоответствиями</dt><dd id="affected-objects">—</dd></div>
+        </dl>
+        <h3 id="category-title">Объекты по категориям оборудования</h3>
+        <p id="chart-empty" hidden>В реестре пока нет объектов</p>
+        <ul id="category-chart" class="category-chart" aria-labelledby="category-title" hidden></ul>
+      </div>
+    </section>
     <section aria-labelledby="add-title">
       <h2 id="add-title">Добавить объект</h2>
       <form id="inspection-form" novalidate>
