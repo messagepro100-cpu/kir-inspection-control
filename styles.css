@@ -141,6 +141,27 @@ button:hover { background: #183e5e; }
 .registry dt { color: #3d514a; font-size: .875rem; }
 .registry dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
 
+#report-result { margin-top: 20px; }
+#report-result p { margin: 0 0 12px; }
+#report-print { margin-top: 16px; }
+
 @media (min-width: 950px) {
   .registry dl { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media print {
+  body.printing-report { background: #fff; color: #000; }
+  .printing-report .masthead,
+  .printing-report main > section:not(#report),
+  .printing-report #report-form,
+  .printing-report #report-status,
+  .printing-report #report-print { display: none; }
+  .printing-report main { display: block; width: auto; padding: 0; }
+  .printing-report #report { border: 0; padding: 0; }
+  .printing-report .registry { display: block; }
+  .printing-report .registry li {
+    break-inside: avoid;
+    margin-bottom: 8px;
+  }
+  .printing-report .metrics { break-inside: avoid; }
 }

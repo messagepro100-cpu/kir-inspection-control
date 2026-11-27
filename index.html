@@ -65,6 +65,38 @@
       <p id="empty">В реестре пока нет объектов.</p>
       <ul id="registry" class="registry" aria-label="Добавленные объекты"></ul>
     </section>
+    <section id="report" aria-labelledby="report-title">
+      <h2 id="report-title">Сводный отчёт по инспекционной деятельности</h2>
+      <form id="report-form" novalidate>
+        <label>Начальная дата
+          <input name="start" placeholder="ДД.ММ.ГГ" inputmode="numeric" required aria-describedby="report-start-error">
+          <span id="report-start-error" class="error"></span>
+        </label>
+        <label>Конечная дата
+          <input name="end" placeholder="ДД.ММ.ГГ" inputmode="numeric" required aria-describedby="report-end-error">
+          <span id="report-end-error" class="error"></span>
+        </label>
+        <label>Категория оборудования
+          <select name="category">
+            <option value="">Все категории</option>
+          </select>
+        </label>
+        <button type="submit">Сформировать отчёт</button>
+      </form>
+      <p id="report-status" class="error" role="status"></p>
+      <div id="report-result" hidden aria-live="polite">
+        <p id="report-period"></p>
+        <p id="report-category"></p>
+        <dl class="metrics">
+          <div><dt>Объекты инспекции</dt><dd id="report-objects"></dd></div>
+          <div><dt>Выявленные несоответствия</dt><dd id="report-findings"></dd></div>
+          <div><dt>Объекты с несоответствиями</dt><dd id="report-affected"></dd></div>
+        </dl>
+        <p id="report-empty" hidden>За выбранный период объектов нет</p>
+        <ul id="report-objects-list" class="registry" aria-label="Объекты в отчёте"></ul>
+        <button id="report-print" type="button">Печать</button>
+      </div>
+    </section>
   </main>
 </body>
 </html>
