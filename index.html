@@ -8,50 +8,94 @@
   <script src="script.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style type="text/tailwindcss">
-    @import "tailwindcss/theme.css" layer(theme) prefix(tw);
-    @import "tailwindcss/utilities.css" layer(utilities) prefix(tw);
-    @theme { }
+    @import "tailwindcss";
+    @theme {
+      --color-*: initial;
+      --color-primary: #214C3D;
+      --color-on-primary: #FFFFFF;
+      --color-primary-hover: #183B2F;
+      --color-primary-container: #D3E8DD;
+      --color-on-primary-container: #16382D;
+      --color-secondary: #235278;
+      --color-on-secondary: #FFFFFF;
+      --color-secondary-hover: #183E5E;
+      --color-secondary-container: #DCEAF7;
+      --color-on-secondary-container: #153A5B;
+      --color-tertiary: #934400;
+      --color-on-tertiary: #FFFFFF;
+      --color-tertiary-container: #FFDBC4;
+      --color-on-tertiary-container: #512600;
+      --color-surface: #F7F9F7;
+      --color-surface-container: #E9EEEC;
+      --color-surface-bright: #FFFFFF;
+      --color-on-surface: #181C1A;
+      --color-on-surface-variant: #414B46;
+      --color-outline: #68756E;
+      --color-outline-variant: #BAC7C2;
+      --color-error: #9E3220;
+      --font-sans: system-ui, sans-serif;
+      --text-display: clamp(1.65rem, 4vw, 2.5rem);
+      --text-display--line-height: 1.15;
+      --text-headline: clamp(1rem, 2.3vw, 1.75rem);
+      --text-headline--line-height: 1.25;
+      --text-title: 1.25rem;
+      --text-body: 1rem;
+      --text-body--line-height: 1.5;
+      --text-label: .875rem;
+      --text-label--line-height: 1.5;
+      --radius-*: initial;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+      --radius-2xl: 28px;
+      --shadow-level-1: 0 1px 3px rgb(24 28 26 / .16);
+      --background-image-technical: url("./technical-pattern.svg");
+    }
   </style>
 </head>
-<body>
-  <header class="masthead">
-    <div class="container masthead-inner">
-      <div class="organization">
-        <img class="organization-logo" src="logo.jpg" width="2137" height="1133" alt="">
+<body class="bg-surface-container font-sans text-body text-on-surface scheme-light">
+  <header class="masthead relative isolate bg-linear-to-r from-surface-bright from-45% to-secondary-container before:pointer-events-none before:absolute before:inset-0 before:start-[max(270px,calc(50%-290px))] before:-z-10 before:bg-technical before:bg-size-[100%_100%] before:bg-right before:bg-no-repeat before:mask-r-from-65% before:mask-r-to-100% max-[480px]:before:start-[46%] max-[480px]:before:bg-size-[auto_100%] max-[480px]:before:opacity-55">
+    <div class="container masthead-inner mx-auto w-[min(100%-32px,1100px)] py-6 sm:py-8 lg:py-12">
+      <div class="organization flex items-center gap-4 md:gap-8 xl:gap-12">
+        <img class="organization-logo block h-auto shrink-0 w-[clamp(148px,24vw,250px)] max-[480px]:w-[clamp(100px,38vw,182px)]" src="images/logo.jpg" width="2137" height="1133" alt="Логотип ТОО «Качество и Результат»">
         <div>
-          <p class="organization-name">ТОО «Качество и Результат»</p>
-          <p class="organization-role">Инспекционный орган</p>
-          <p class="application-name" lang="en">KIR Inspection Control</p>
+          <p class="organization-name text-headline font-bold text-primary">ТОО «Качество и Результат»</p>
+          <p class="organization-role text-label text-on-surface-variant sm:text-body">Инспекционный орган</p>
+          <p class="application-name mt-2 text-label font-semibold text-secondary sm:text-body" lang="en">KIR Inspection Control</p>
         </div>
       </div>
     </div>
   </header>
-  <div class="registry-heading">
-    <h1 class="container">Реестр объектов инспекции</h1>
+  <div class="registry-heading border-b-2 border-tertiary bg-primary py-4 text-on-primary">
+    <h1 class="container mx-auto w-[min(100%-32px,1100px)] text-display font-bold">Реестр объектов инспекции</h1>
   </div>
-  <main class="container">
-    <section aria-labelledby="dashboard-title">
-      <h2 id="dashboard-title">Аналитическая панель</h2>
+  <main class="container mx-auto w-[min(100%-32px,1100px)] grid gap-6 py-6">
+    <section class="min-w-0 rounded-xl border border-outline-variant bg-surface p-4 shadow-level-1 sm:p-6" aria-labelledby="dashboard-title">
+      <h2 class="mb-4 text-title font-semibold" id="dashboard-title">Аналитическая панель</h2>
       <div aria-live="polite">
-        <dl class="metrics">
-          <div><dt>Объекты инспекции</dt><dd id="total-objects">—</dd></div>
-          <div><dt>Выявленные несоответствия</dt><dd id="total-findings">—</dd></div>
-          <div><dt>Объекты с несоответствиями</dt><dd id="affected-objects">—</dd></div>
+        <dl class="metrics grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-4 mb-6">
+          <div class="min-w-0 rounded-md border border-outline-variant border-s-4 p-4 border-s-primary bg-primary-container text-on-primary-container"><dt>Объекты инспекции</dt><dd class="mt-2 text-display font-bold wrap-anywhere" id="total-objects">—</dd></div>
+          <div class="min-w-0 rounded-md border border-outline-variant border-s-4 p-4 border-s-tertiary bg-tertiary-container text-on-tertiary-container"><dt>Выявленные несоответствия</dt><dd class="mt-2 text-display font-bold wrap-anywhere" id="total-findings">—</dd></div>
+          <div class="min-w-0 rounded-md border border-outline-variant border-s-4 p-4 border-s-secondary bg-secondary-container text-on-secondary-container"><dt>Объекты с несоответствиями</dt><dd class="mt-2 text-display font-bold wrap-anywhere" id="affected-objects">—</dd></div>
         </dl>
-        <h3 id="category-title">Объекты по категориям оборудования</h3>
+        <h3 class="mb-4 text-body font-semibold" id="category-title">Объекты по категориям оборудования</h3>
         <p id="chart-empty" hidden>В реестре пока нет объектов</p>
-        <ul id="category-chart" class="category-chart" aria-labelledby="category-title" hidden></ul>
+        <ul id="category-chart" class="category-chart list-none space-y-4 p-0
+          [&>li]:grid [&>li]:grid-cols-[minmax(0,1fr)_auto] [&>li]:gap-2 [&>li]:wrap-anywhere
+          [&_.chart-track]:col-span-full [&_.chart-track]:overflow-hidden [&_.chart-track]:rounded-md [&_.chart-track]:bg-surface-container
+          [&_.chart-track>div]:h-3 [&_.chart-track>div]:rounded-md [&_.chart-track>div]:bg-secondary" aria-labelledby="category-title" hidden></ul>
       </div>
     </section>
-    <section aria-labelledby="add-title">
-      <h2 id="add-title">Добавить объект</h2>
-      <form id="inspection-form" novalidate>
-        <label>Заводской или регистрационный номер
-          <input name="registration" required aria-describedby="registration-error">
-          <span id="registration-error" class="error"></span>
+    <section class="min-w-0 rounded-xl border border-outline-variant bg-surface p-4 shadow-level-1 sm:p-6" aria-labelledby="add-title">
+      <h2 class="mb-4 text-title font-semibold" id="add-title">Добавить объект</h2>
+      <form class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-4" id="inspection-form" novalidate>
+        <label class="min-w-0 grid content-start gap-2 font-semibold">Заводской или регистрационный номер
+          <input class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary w-full border-outline bg-surface font-normal aria-invalid:border-error" name="registration" required aria-describedby="registration-error">
+          <span id="registration-error" class="error text-label text-error empty:hidden"></span>
         </label>
-        <label>Категория оборудования
-          <select name="category" required aria-describedby="category-error">
+        <label class="min-w-0 grid content-start gap-2 font-semibold">Категория оборудования
+          <select class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary w-full border-outline bg-surface font-normal aria-invalid:border-error" name="category" required aria-describedby="category-error">
             <option value="">Выберите категорию</option>
             <option>Лифт</option>
             <option>Эскалатор</option>
@@ -61,78 +105,101 @@
             <option>Аттракцион</option>
             <option>Оборудование детской площадки</option>
           </select>
-          <span id="category-error" class="error"></span>
+          <span id="category-error" class="error text-label text-error empty:hidden"></span>
         </label>
-        <label>Дата инспекции
-          <input name="date" placeholder="ДД.ММ.ГГ" inputmode="numeric" required aria-describedby="date-error">
-          <span id="date-error" class="error"></span>
+        <label class="min-w-0 grid content-start gap-2 font-semibold">Дата инспекции
+          <input class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary w-full border-outline bg-surface font-normal aria-invalid:border-error" name="date" placeholder="ДД.ММ.ГГ" inputmode="numeric" required aria-describedby="date-error">
+          <span id="date-error" class="error text-label text-error empty:hidden"></span>
         </label>
-        <label>ФИО инспектора
-          <select name="inspector" required aria-describedby="inspector-error">
+        <label class="min-w-0 grid content-start gap-2 font-semibold">ФИО инспектора
+          <select class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary w-full border-outline bg-surface font-normal aria-invalid:border-error" name="inspector" required aria-describedby="inspector-error">
             <option value="">Выберите инспектора</option>
           </select>
-          <span id="inspector-error" class="error"></span>
+          <span id="inspector-error" class="error text-label text-error empty:hidden"></span>
         </label>
-        <label>Выявленные несоответствия
-          <input name="count" inputmode="numeric" required aria-describedby="count-error">
-          <span id="count-error" class="error"></span>
+        <label class="min-w-0 grid content-start gap-2 font-semibold">Выявленные несоответствия
+          <input class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary w-full border-outline bg-surface font-normal aria-invalid:border-error" name="count" type="number" min="0" step="1" inputmode="numeric" required aria-describedby="count-error">
+          <span id="count-error" class="error text-label text-error empty:hidden"></span>
         </label>
-        <button type="submit">Добавить в реестр</button>
+        <button class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary self-end cursor-pointer border-transparent bg-primary font-semibold text-on-primary hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60" type="submit">Добавить в реестр</button>
       </form>
-      <p id="status" role="status"></p>
+      <p class="mt-4 empty:hidden" id="status" role="status"></p>
     </section>
-    <section aria-labelledby="inspectors-title">
-      <h2 id="inspectors-title">Инспекторы</h2>
-      <form id="inspectors-form" novalidate>
-        <label>ФИО инспектора
-          <input name="name" required aria-describedby="inspectors-status">
+    <section class="min-w-0 rounded-xl border border-outline-variant bg-surface p-4 shadow-level-1 sm:p-6" aria-labelledby="inspectors-title">
+      <h2 class="mb-4 text-title font-semibold" id="inspectors-title">Инспекторы</h2>
+      <form class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-4" id="inspectors-form" novalidate>
+        <label class="min-w-0 grid content-start gap-2 font-semibold">ФИО инспектора
+          <input class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary w-full border-outline bg-surface font-normal aria-invalid:border-error" name="name" required aria-describedby="inspectors-status">
         </label>
-        <button type="submit">Добавить инспектора</button>
+        <button class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary self-end cursor-pointer border-transparent bg-primary font-semibold text-on-primary hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60" type="submit">Добавить инспектора</button>
       </form>
-      <p id="inspectors-status" role="status" hidden></p>
-      <ul id="inspectors-list" class="registry" aria-label="Список инспекторов"></ul>
+      <p class="mt-4 text-label [&.error]:text-error" id="inspectors-status" role="status" hidden></p>
+      <ul id="inspectors-list" class="registry grid list-none gap-4 [&>li]:min-w-0 [&>li]:rounded-md [&>li]:border [&>li]:border-outline-variant [&>li]:border-s-4 [&>li]:p-4 [&>li]:border-s-primary [&>li]:bg-surface-container [&:not(:empty)]:mt-4
+        [&_form]:grid [&_form]:grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] [&_form]:gap-4 [&_label]:min-w-0 [&_label]:grid [&_label]:content-start [&_label]:gap-2 [&_label]:font-semibold
+        [&_input]:min-h-11 [&_input]:min-w-11 [&_input]:rounded-md [&_input]:border [&_input]:px-4 [&_input]:py-2 [&_input]:focus-visible:outline-3 [&_input]:focus-visible:outline-offset-2 [&_input]:focus-visible:outline-tertiary [&_input]:w-full [&_input]:border-outline [&_input]:bg-surface [&_input]:font-normal [&_input]:aria-invalid:border-error
+        [&_button]:min-h-11 [&_button]:min-w-11 [&_button]:rounded-md [&_button]:border [&_button]:px-4 [&_button]:py-2 [&_button]:focus-visible:outline-3 [&_button]:focus-visible:outline-offset-2 [&_button]:focus-visible:outline-tertiary [&_button]:self-end [&_button]:cursor-pointer [&_button]:border-transparent [&_button]:bg-primary [&_button]:font-semibold [&_button]:text-on-primary [&_button]:hover:bg-primary-hover [&_button]:disabled:cursor-not-allowed [&_button]:disabled:opacity-60
+        [&_button[type=button]]:bg-secondary [&_button[type=button]]:text-on-secondary [&_button[type=button]]:hover:bg-secondary-hover" aria-label="Список инспекторов"></ul>
     </section>
-    <section aria-labelledby="registry-title">
-      <h2 id="registry-title">Объекты</h2>
+    <section class="min-w-0 rounded-xl border border-outline-variant bg-surface p-4 shadow-level-1 sm:p-6" aria-labelledby="registry-title">
+      <h2 class="mb-4 text-title font-semibold" id="registry-title">Объекты</h2>
       <p id="empty">В реестре пока нет объектов.</p>
-      <ul id="registry" class="registry" aria-label="Добавленные объекты"></ul>
+      <ul id="registry" class="registry grid list-none gap-4 [&>li]:min-w-0 [&>li]:rounded-md [&>li]:border [&>li]:border-outline-variant [&>li]:border-s-4 [&>li]:p-4 [&>li]:border-s-primary [&>li]:bg-surface-container
+        [&_dl]:grid [&_dl]:grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] [&_dl]:gap-4 min-[950px]:[&_dl]:grid-cols-5
+        [&_dt]:text-label [&_dt]:text-on-surface-variant [&_dd]:font-semibold [&_dd]:wrap-anywhere" aria-label="Добавленные объекты"></ul>
     </section>
-    <section id="report" aria-labelledby="report-title">
-      <div class="organization print-organization">
-        <img class="organization-logo" src="logo.jpg" width="2137" height="1133" alt="">
-        <p class="organization-name">ТОО «Качество и Результат»</p>
+    <section class="min-w-0 rounded-xl border border-outline-variant bg-surface p-4 shadow-level-1 sm:p-6 print:[.printing-report_&]:bg-surface-bright print:[.printing-report_&]:shadow-none" id="report" aria-labelledby="report-title">
+      <div class="organization print-organization hidden items-center gap-4">
+        <img class="organization-logo block h-auto shrink-0" src="images/logo.jpg" width="2137" height="1133" alt="Логотип ТОО «Качество и Результат»">
+        <p class="organization-name text-headline font-bold text-primary">ТОО «Качество и Результат»</p>
       </div>
-      <h2 id="report-title">Сводный отчёт по инспекционной деятельности</h2>
-      <form id="report-form" novalidate>
-        <label>Начальная дата
-          <input name="start" placeholder="ДД.ММ.ГГ" inputmode="numeric" required aria-describedby="report-start-error">
-          <span id="report-start-error" class="error"></span>
+      <h2 class="mb-4 text-title font-semibold" id="report-title">Сводный отчёт по инспекционной деятельности</h2>
+      <form class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-4" id="report-form" novalidate>
+        <label class="min-w-0 grid content-start gap-2 font-semibold">Начальная дата
+          <input class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary w-full border-outline bg-surface font-normal aria-invalid:border-error" name="start" placeholder="ДД.ММ.ГГ" inputmode="numeric" required aria-describedby="report-start-error">
+          <span id="report-start-error" class="error text-label text-error empty:hidden"></span>
         </label>
-        <label>Конечная дата
-          <input name="end" placeholder="ДД.ММ.ГГ" inputmode="numeric" required aria-describedby="report-end-error">
-          <span id="report-end-error" class="error"></span>
+        <label class="min-w-0 grid content-start gap-2 font-semibold">Конечная дата
+          <input class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary w-full border-outline bg-surface font-normal aria-invalid:border-error" name="end" placeholder="ДД.ММ.ГГ" inputmode="numeric" required aria-describedby="report-end-error">
+          <span id="report-end-error" class="error text-label text-error empty:hidden"></span>
         </label>
-        <label>Категория оборудования
-          <select name="category">
+        <label class="min-w-0 grid content-start gap-2 font-semibold">Категория оборудования
+          <select class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary w-full border-outline bg-surface font-normal aria-invalid:border-error" name="category">
             <option value="">Все категории</option>
           </select>
         </label>
-        <button type="submit">Сформировать отчёт</button>
+        <button class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary self-end cursor-pointer border-transparent bg-primary font-semibold text-on-primary hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60" type="submit">Сформировать отчёт</button>
       </form>
-      <p id="report-status" class="error" role="status"></p>
-      <div id="report-result" hidden aria-live="polite">
+      <p id="report-status" class="error text-label text-error empty:hidden" role="status"></p>
+      <div id="report-result" class="mt-6 [&>p]:mb-4" hidden aria-live="polite">
         <p id="report-period"></p>
         <p id="report-category"></p>
-        <dl class="metrics">
-          <div><dt>Объекты инспекции</dt><dd id="report-objects"></dd></div>
-          <div><dt>Выявленные несоответствия</dt><dd id="report-findings"></dd></div>
-          <div><dt>Объекты с несоответствиями</dt><dd id="report-affected"></dd></div>
+        <dl class="metrics grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-4 mb-6">
+          <div class="min-w-0 rounded-md border border-outline-variant border-s-4 p-4 border-s-primary bg-primary-container text-on-primary-container"><dt>Объекты инспекции</dt><dd class="mt-2 text-display font-bold wrap-anywhere" id="report-objects"></dd></div>
+          <div class="min-w-0 rounded-md border border-outline-variant border-s-4 p-4 border-s-tertiary bg-tertiary-container text-on-tertiary-container"><dt>Выявленные несоответствия</dt><dd class="mt-2 text-display font-bold wrap-anywhere" id="report-findings"></dd></div>
+          <div class="min-w-0 rounded-md border border-outline-variant border-s-4 p-4 border-s-secondary bg-secondary-container text-on-secondary-container"><dt>Объекты с несоответствиями</dt><dd class="mt-2 text-display font-bold wrap-anywhere" id="report-affected"></dd></div>
         </dl>
         <p id="report-empty" hidden>За выбранный период объектов нет</p>
-        <ul id="report-objects-list" class="registry" aria-label="Объекты в отчёте"></ul>
-        <button id="report-print" type="button">Печать</button>
+        <ul id="report-objects-list" class="registry grid list-none gap-4 [&>li]:min-w-0 [&>li]:rounded-md [&>li]:border [&>li]:border-outline-variant [&>li]:border-s-4 [&>li]:p-4 [&>li]:border-s-primary [&>li]:bg-surface-container
+        [&_dl]:grid [&_dl]:grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] [&_dl]:gap-4 min-[950px]:[&_dl]:grid-cols-5
+        [&_dt]:text-label [&_dt]:text-on-surface-variant [&_dd]:font-semibold [&_dd]:wrap-anywhere" aria-label="Объекты в отчёте"></ul>
+        <button class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary self-end cursor-pointer border-transparent bg-secondary font-semibold text-on-secondary hover:bg-secondary-hover disabled:cursor-not-allowed disabled:opacity-60 mt-4" id="report-print" type="button">Печать</button>
       </div>
     </section>
+    <section class="project-about min-w-0 rounded-xl border border-outline-variant bg-surface p-4 shadow-level-1 sm:p-6" aria-labelledby="project-about-title">
+      <h2 class="mb-4 text-title font-semibold" id="project-about-title">О проекте</h2>
+      <p class="mb-4">KIR Inspection Control — информационная система, предназначенная для специалистов инспекционных органов. Проект разработан для автоматизации учёта объектов инспекции, анализа выявленных несоответствий и формирования сводной отчётности по результатам инспекционной деятельности</p>
+      <ul class="mb-2 list-disc space-y-2 ps-6">
+        <li>Ведение реестра объектов инспекции с сохранением данных.</li>
+        <li>Автоматический анализ количества объектов и выявленных несоответствий с визуализацией статистических данных.</li>
+        <li>Формирование и печать сводных отчётов с фильтрацией по периоду и категории оборудования.</li>
+      </ul>
+      <a class="project-repository inline-flex min-h-11 items-center font-semibold text-secondary underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary" href="https://github.com/messagepro100-cpu/kir-inspection-control" target="_blank" rel="noopener">Репозиторий на GitHub</a>
+      <figure class="mt-4">
+        <img class="block h-auto max-w-full rounded-md border border-outline-variant" src="images/screenshot.png" alt="Снимок экрана KIR Inspection Control с реестром объектов и аналитической панелью">
+        <figcaption class="mt-2 text-label text-on-surface-variant">Интерфейс информационной системы KIR Inspection Control</figcaption>
+      </figure>
+    </section>
   </main>
+  <footer class="container mx-auto w-[min(100%-32px,1100px)] pb-6 text-label text-on-surface-variant">Учебный проект для демонстрационных данных</footer>
 </body>
 </html>
