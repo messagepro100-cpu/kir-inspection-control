@@ -55,11 +55,17 @@
   </style>
 </head>
 <body class="bg-surface-container font-sans text-body text-on-surface scheme-light">
-  <header class="masthead relative isolate bg-linear-to-r from-surface-bright from-45% to-secondary-container before:pointer-events-none before:absolute before:inset-0 before:start-[max(270px,calc(50%-290px))] before:-z-10 before:bg-technical before:bg-size-[100%_100%] before:bg-right before:bg-no-repeat before:mask-r-from-65% before:mask-r-to-100% max-[480px]:before:start-[46%] max-[480px]:before:bg-size-[auto_100%] max-[480px]:before:opacity-55">
+  <header class="masthead relative isolate
+    [--masthead-art-start:max(270px,calc(50%_-_290px))] max-[480px]:[--masthead-art-start:46%]
+    bg-[linear-gradient(90deg,var(--color-surface-bright)_var(--masthead-art-start),var(--color-secondary-container))]
+    before:pointer-events-none before:absolute before:inset-0 before:start-[var(--masthead-art-start)] before:-z-10
+    before:bg-technical before:bg-size-[100%_100%] before:bg-right before:bg-no-repeat
+    before:mask-[linear-gradient(to_right,transparent,currentColor_35%)]
+    max-[480px]:before:bg-size-[auto_100%] max-[480px]:before:opacity-55">
     <div class="container masthead-inner mx-auto w-[min(100%-32px,1100px)] py-6 sm:py-8 lg:py-12">
       <div class="organization flex items-center gap-4 md:gap-8 xl:gap-12">
         <img class="organization-logo block h-auto shrink-0 w-[clamp(148px,24vw,250px)] max-[480px]:w-[clamp(100px,38vw,182px)]" src="images/logo.jpg" width="2137" height="1133" alt="Логотип ТОО «Качество и Результат»">
-        <div>
+        <div class="min-w-0 wrap-anywhere">
           <p class="organization-name text-headline font-bold text-primary">ТОО «Качество и Результат»</p>
           <p class="organization-role text-label text-on-surface-variant sm:text-body">Инспекционный орган</p>
           <p class="application-name mt-2 text-label font-semibold text-secondary sm:text-body" lang="en">KIR Inspection Control</p>
