@@ -7,7 +7,11 @@
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <style type="text/tailwindcss">
+  <script>
+    {
+      const tailwindTheme = document.createElement("style");
+      tailwindTheme.type = "text/tailwindcss";
+      tailwindTheme.textContent = `
     @import "tailwindcss";
     @theme {
       --color-*: initial;
@@ -52,7 +56,10 @@
       --shadow-level-1: 0 1px 3px rgb(24 28 26 / .16);
       --background-image-technical: url("./technical-pattern.svg");
     }
-  </style>
+`;
+      document.head.append(tailwindTheme);
+    }
+  </script>
 </head>
 <body class="bg-surface-container font-sans text-body text-on-surface scheme-light">
   <header class="masthead relative isolate
