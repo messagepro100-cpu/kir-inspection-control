@@ -95,12 +95,12 @@
     </section>
     <section class="min-w-0 rounded-xl border border-outline-variant bg-surface p-4 shadow-level-1 sm:p-6" aria-labelledby="add-title">
       <h2 class="mb-4 text-title font-semibold" id="add-title">Добавить объект</h2>
-      <form class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-4" id="inspection-form" novalidate>
-        <label class="min-w-0 grid content-start gap-2 font-semibold">Заводской или регистрационный номер
+      <form class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-[repeat(5,minmax(0,1fr))_minmax(0,1.15fr)] lg:gap-y-2" id="inspection-form" novalidate>
+        <label class="min-w-0 grid content-start gap-2 font-semibold lg:row-span-3 lg:grid-rows-subgrid">Заводской или регистрационный номер
           <input class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary w-full border-outline bg-surface font-normal aria-invalid:border-error" name="registration" required aria-describedby="registration-error">
           <span id="registration-error" class="error text-label text-error empty:hidden"></span>
         </label>
-        <label class="min-w-0 grid content-start gap-2 font-semibold">Категория оборудования
+        <label class="min-w-0 grid content-start gap-2 font-semibold lg:row-span-3 lg:grid-rows-subgrid">Категория оборудования
           <select class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary w-full border-outline bg-surface font-normal aria-invalid:border-error" name="category" required aria-describedby="category-error">
             <option value="">Выберите категорию</option>
             <option>Лифт</option>
@@ -113,21 +113,21 @@
           </select>
           <span id="category-error" class="error text-label text-error empty:hidden"></span>
         </label>
-        <label class="min-w-0 grid content-start gap-2 font-semibold">Дата инспекции
+        <label class="min-w-0 grid content-start gap-2 font-semibold lg:row-span-3 lg:grid-rows-subgrid">Дата инспекции
           <input class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary w-full border-outline bg-surface font-normal aria-invalid:border-error" name="date" placeholder="ДД.ММ.ГГ" inputmode="numeric" required aria-describedby="date-error">
           <span id="date-error" class="error text-label text-error empty:hidden"></span>
         </label>
-        <label class="min-w-0 grid content-start gap-2 font-semibold">ФИО инспектора
+        <label class="min-w-0 grid content-start gap-2 font-semibold lg:row-span-3 lg:grid-rows-subgrid">ФИО инспектора
           <select class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary w-full border-outline bg-surface font-normal aria-invalid:border-error" name="inspector" required aria-describedby="inspector-error">
             <option value="">Выберите инспектора</option>
           </select>
           <span id="inspector-error" class="error text-label text-error empty:hidden"></span>
         </label>
-        <label class="min-w-0 grid content-start gap-2 font-semibold">Выявленные несоответствия
+        <label class="min-w-0 grid content-start gap-2 font-semibold lg:row-span-3 lg:grid-rows-subgrid">Выявленные несоответствия
           <input class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary w-full border-outline bg-surface font-normal aria-invalid:border-error" name="count" type="number" min="0" step="1" inputmode="numeric" required aria-describedby="count-error">
           <span id="count-error" class="error text-label text-error empty:hidden"></span>
         </label>
-        <button class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary self-end cursor-pointer border-transparent bg-primary font-semibold text-on-primary hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60" type="submit">Добавить в реестр</button>
+        <button class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary self-end lg:col-start-6 lg:row-start-2 lg:self-stretch cursor-pointer border-transparent bg-primary font-semibold text-on-primary hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60" type="submit">Добавить в реестр</button>
       </form>
       <p class="mt-4 empty:hidden" id="status" role="status"></p>
     </section>
