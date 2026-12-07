@@ -12,6 +12,8 @@ const inspectorsStatus = document.querySelector("#inspectors-status");
 const registry = document.querySelector("#registry");
 const empty = document.querySelector("#empty");
 const registrySearch = document.querySelector("#registry-search");
+const registryCategory = document.querySelector("#registry-category");
+const registryFindings = document.querySelector("#registry-findings");
 const registryNoResults = document.querySelector("#registry-no-results");
 let registryEntries = [];
 const status = document.querySelector("#status");
@@ -205,9 +207,14 @@ function renderRegistry(entries) {
 
 function renderRegistryResults() {
   const query = registrySearch.value.trim().toLowerCase();
-  const matches = query
-    ? registryEntries.filter(({ registration }) => registration.toLowerCase().includes(query))
-    : registryEntries;
+  const category = registryCategory.value;
+  const findings = registryFindings.value;
+  const matches = registryEntries.filter((entry) =>
+    (!query || entry.registration.toLowerCase().includes(query)) &&
+    (!category || entry.category === category) &&
+    (findings !== "positive" || /^0*[1-9]\d*$/.test(entry.count)) &&
+    (findings !== "zero" || /^0+$/.test(entry.count))
+  );
   registryNoResults.textContent = registryEntries.length > 0 && matches.length === 0
     ? "Объекты не найдены"
     : "";
@@ -334,7 +341,10 @@ for (const input of [dateInput, reportStart, reportEnd]) {
 }
 
 for (const option of form.elements.namedItem("category").options) {
-  if (option.value) reportCategory.append(option.cloneNode(true));
+  if (option.value) {
+    reportCategory.append(option.cloneNode(true));
+    registryCategory.append(option.cloneNode(true));
+  }
 }
 
 reportForm.addEventListener("submit", (event) => {
@@ -471,6 +481,8 @@ form.addEventListener("submit", (event) => {
 });
 
 registrySearch.addEventListener("input", renderRegistryResults);
+registryCategory.addEventListener("change", renderRegistryResults);
+registryFindings.addEventListener("change", renderRegistryResults);
 
 window.addEventListener("storage", (event) => {
   if (event.key === storageKey || event.key === null) refreshRegistry();
