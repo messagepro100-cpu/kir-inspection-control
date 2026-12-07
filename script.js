@@ -15,6 +15,8 @@ const registrySearch = document.querySelector("#registry-search");
 const registryCategory = document.querySelector("#registry-category");
 const registryFindings = document.querySelector("#registry-findings");
 const registrySort = document.querySelector("#registry-sort");
+const registryCount = document.querySelector("#registry-count");
+const registryReset = document.querySelector("#registry-reset");
 const registryNoResults = document.querySelector("#registry-no-results");
 let registryEntries = [];
 const status = document.querySelector("#status");
@@ -231,6 +233,7 @@ function renderRegistryResults() {
     });
   }
   renderObjects(registry, matches);
+  registryCount.textContent = `Показано ${matches.length} из ${registryEntries.length}`;
 }
 
 function renderObjects(list, entries) {
@@ -496,6 +499,13 @@ registrySearch.addEventListener("input", renderRegistryResults);
 registryCategory.addEventListener("change", renderRegistryResults);
 registryFindings.addEventListener("change", renderRegistryResults);
 registrySort.addEventListener("change", renderRegistryResults);
+registryReset.addEventListener("click", () => {
+  registrySearch.value = "";
+  registryCategory.value = "";
+  registryFindings.value = "";
+  registrySort.value = "";
+  renderRegistryResults();
+});
 
 window.addEventListener("storage", (event) => {
   if (event.key === storageKey || event.key === null) refreshRegistry();
