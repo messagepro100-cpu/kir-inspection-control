@@ -427,13 +427,19 @@ form.addEventListener("submit", (event) => {
   const entry = Object.fromEntries(fields.map(([key]) => [
     key, form.elements.namedItem(key).value.trim(),
   ]));
+  const dateKey = inspectionDateKey(entry.date);
+  const today = new Date();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+  const todayKey = `${today.getFullYear()}-${month}-${day}`;
   const errors = {
     registration: !entry.registration ? "Введите заводской или регистрационный номер."
       : entry.registration.length >= 3 && /^[А-Яа-яЁёA-Za-z0-9]+(?:-[А-Яа-яЁёA-Za-z0-9]+)*$/.test(entry.registration)
         ? ""
         : "Введите минимум 3 символа: русские или английские буквы, цифры. Дефис ставьте только между буквами или цифрами.",
     category: entry.category ? "" : "Выберите категорию.",
-    date: inspectionDateKey(entry.date) ? "" : "Введите корректную дату в формате ДД.ММ.ГГ.",
+    date: !dateKey ? "Введите корректную дату в формате ДД.ММ.ГГ."
+      : dateKey > todayKey ? "Дата инспекции не может быть позже сегодняшней" : "",
     inspector: entry.inspector ? "" : inspectorSelect.options.length > 1
       ? "Выберите инспектора."
       : "Добавьте инспектора в разделе «Инспекторы».",
