@@ -14,6 +14,7 @@ const empty = document.querySelector("#empty");
 const registrySearch = document.querySelector("#registry-search");
 const registryCategory = document.querySelector("#registry-category");
 const registryFindings = document.querySelector("#registry-findings");
+const registrySort = document.querySelector("#registry-sort");
 const registryNoResults = document.querySelector("#registry-no-results");
 let registryEntries = [];
 const status = document.querySelector("#status");
@@ -218,6 +219,17 @@ function renderRegistryResults() {
   registryNoResults.textContent = registryEntries.length > 0 && matches.length === 0
     ? "Объекты не найдены"
     : "";
+
+  if (registrySort.value) {
+    const direction = registrySort.value === "newest" ? -1 : 1;
+    const dates = new Map(matches.map((entry) => [entry, inspectionDateKey(entry.date, true)]));
+    matches.sort((first, second) => {
+      const firstDate = dates.get(first);
+      const secondDate = dates.get(second);
+      if (!firstDate || !secondDate) return Number(!firstDate) - Number(!secondDate);
+      return direction * firstDate.localeCompare(secondDate);
+    });
+  }
   renderObjects(registry, matches);
 }
 
@@ -483,6 +495,7 @@ form.addEventListener("submit", (event) => {
 registrySearch.addEventListener("input", renderRegistryResults);
 registryCategory.addEventListener("change", renderRegistryResults);
 registryFindings.addEventListener("change", renderRegistryResults);
+registrySort.addEventListener("change", renderRegistryResults);
 
 window.addEventListener("storage", (event) => {
   if (event.key === storageKey || event.key === null) refreshRegistry();

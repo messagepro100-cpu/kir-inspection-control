@@ -155,7 +155,7 @@
     </section>
     <section class="min-w-0 rounded-xl border border-outline-variant bg-surface p-4 shadow-level-1 sm:p-6" aria-labelledby="registry-title">
       <h2 class="mb-4 text-title font-semibold" id="registry-title">Объекты</h2>
-      <div class="mb-4 grid gap-4 sm:grid-cols-3">
+      <div class="mb-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <label class="grid min-w-0 content-start gap-2 font-semibold">Поиск по номеру
           <input id="registry-search" type="search" autocomplete="off" class="min-h-11 w-full rounded-md border border-outline bg-surface px-4 py-2 font-normal focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary">
         </label>
@@ -169,6 +169,13 @@
             <option value="">Все</option>
             <option value="positive">Есть несоответствия</option>
             <option value="zero">Нет несоответствий</option>
+          </select>
+        </label>
+        <label class="grid min-w-0 content-start gap-2 font-semibold">Сортировка по дате
+          <select id="registry-sort" autocomplete="off" class="min-h-11 w-full rounded-md border border-outline bg-surface px-4 py-2 font-normal focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary">
+            <option value="">Исходный порядок</option>
+            <option value="newest">Сначала новые</option>
+            <option value="oldest">Сначала старые</option>
           </select>
         </label>
       </div>
