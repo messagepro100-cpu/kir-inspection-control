@@ -428,7 +428,10 @@ form.addEventListener("submit", (event) => {
     key, form.elements.namedItem(key).value.trim(),
   ]));
   const errors = {
-    registration: entry.registration ? "" : "Введите заводской или регистрационный номер.",
+    registration: !entry.registration ? "Введите заводской или регистрационный номер."
+      : entry.registration.length >= 3 && /^[А-Яа-яЁёA-Za-z0-9]+(?:-[А-Яа-яЁёA-Za-z0-9]+)*$/.test(entry.registration)
+        ? ""
+        : "Введите минимум 3 символа: русские или английские буквы, цифры. Дефис ставьте только между буквами или цифрами.",
     category: entry.category ? "" : "Выберите категорию.",
     date: inspectionDateKey(entry.date) ? "" : "Введите корректную дату в формате ДД.ММ.ГГ.",
     inspector: entry.inspector ? "" : inspectorSelect.options.length > 1
