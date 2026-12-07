@@ -476,7 +476,8 @@ form.addEventListener("submit", (event) => {
     }
     const saved = readRegistry();
     entries = saved.entries;
-    if (entries.some((item) => item.registration === entry.registration)) {
+    const registrationKey = entry.registration.toLowerCase();
+    if (entries.some((item) => item.registration.toLowerCase() === registrationKey)) {
       const registration = form.elements.namedItem("registration");
       document.querySelector("#registration-error").textContent = "Объект с таким номером уже есть в реестре.";
       registration.setAttribute("aria-invalid", "true");
