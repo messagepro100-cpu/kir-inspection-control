@@ -11,6 +11,9 @@ const inspectorsList = document.querySelector("#inspectors-list");
 const inspectorsStatus = document.querySelector("#inspectors-status");
 const registry = document.querySelector("#registry");
 const empty = document.querySelector("#empty");
+const registrySearch = document.querySelector("#registry-search");
+const registryNoResults = document.querySelector("#registry-no-results");
+let registryEntries = [];
 const status = document.querySelector("#status");
 const totalObjects = document.querySelector("#total-objects");
 const totalFindings = document.querySelector("#total-findings");
@@ -194,9 +197,21 @@ function inspectionDateKey(value, allowLongYear = false) {
 }
 
 function renderRegistry(entries) {
+  registryEntries = entries;
   empty.hidden = entries.length > 0;
-  renderObjects(registry, entries);
+  renderRegistryResults();
   renderDashboard(entries);
+}
+
+function renderRegistryResults() {
+  const query = registrySearch.value.trim().toLowerCase();
+  const matches = query
+    ? registryEntries.filter(({ registration }) => registration.toLowerCase().includes(query))
+    : registryEntries;
+  registryNoResults.textContent = registryEntries.length > 0 && matches.length === 0
+    ? "Объекты не найдены"
+    : "";
+  renderObjects(registry, matches);
 }
 
 function renderObjects(list, entries) {
@@ -454,6 +469,8 @@ form.addEventListener("submit", (event) => {
   status.textContent = "Объект добавлен в реестр.";
   form.elements.namedItem("registration").focus();
 });
+
+registrySearch.addEventListener("input", renderRegistryResults);
 
 window.addEventListener("storage", (event) => {
   if (event.key === storageKey || event.key === null) refreshRegistry();

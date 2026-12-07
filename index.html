@@ -155,7 +155,11 @@
     </section>
     <section class="min-w-0 rounded-xl border border-outline-variant bg-surface p-4 shadow-level-1 sm:p-6" aria-labelledby="registry-title">
       <h2 class="mb-4 text-title font-semibold" id="registry-title">Объекты</h2>
-      <p id="empty">В реестре пока нет объектов.</p>
+      <label class="mb-4 grid w-full max-w-sm gap-2 font-semibold">Поиск по номеру
+        <input id="registry-search" type="search" autocomplete="off" class="min-h-11 w-full rounded-md border border-outline bg-surface px-4 py-2 font-normal focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary">
+      </label>
+      <p id="empty">В реестре пока нет объектов</p>
+      <p id="registry-no-results" role="status"></p>
       <ul id="registry" class="registry grid list-none gap-4 [&>li]:min-w-0 [&>li]:rounded-md [&>li]:border [&>li]:border-outline-variant [&>li]:border-s-4 [&>li]:p-4 [&>li]:border-s-primary [&>li]:bg-surface-container
         [&_dl]:grid [&_dl]:grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] [&_dl]:gap-4 min-[950px]:[&_dl]:grid-cols-5
         [&_dt]:text-label [&_dt]:text-on-surface-variant [&_dd]:font-semibold [&_dd]:wrap-anywhere" aria-label="Добавленные объекты"></ul>
