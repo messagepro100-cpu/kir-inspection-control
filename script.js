@@ -41,6 +41,37 @@ const fields = [
   ["count", "Несоответствия"],
 ];
 
+const selectedValueLabels = new Map([
+  [form.elements.namedItem("category"), document.getElementById("inspection-category-text")],
+  [inspectorSelect, document.getElementById("inspection-inspector-text")],
+  [registryCategory, document.getElementById("registry-category-text")],
+  [reportCategory, document.getElementById("report-category-text")],
+]);
+const textMeasure = document.createElement("canvas").getContext("2d");
+
+function updateSelectedValueLabel(select) {
+  const label = selectedValueLabels.get(select);
+  const text = select.value ? select.selectedOptions[0].textContent : "";
+  const style = getComputedStyle(select);
+  textMeasure.font = style.font;
+  // Leave room for the native dropdown arrow in addition to the CSS padding.
+  const availableWidth = select.clientWidth - parseFloat(style.paddingLeft)
+    - parseFloat(style.paddingRight) - 20;
+  const visibleText = textMeasure.measureText(text).width > availableWidth ? text : "";
+  if (label.textContent !== visibleText) label.textContent = visibleText;
+}
+
+const selectSizeObserver = new ResizeObserver((entries) => {
+  for (const { target } of entries) updateSelectedValueLabel(target);
+});
+for (const select of selectedValueLabels.keys()) {
+  select.addEventListener("change", () => updateSelectedValueLabel(select));
+  selectSizeObserver.observe(select);
+}
+window.addEventListener("pageshow", () => {
+  for (const select of selectedValueLabels.keys()) updateSelectedValueLabel(select);
+});
+
 function showInspectorsStatus(message, isError = false) {
   inspectorsStatus.classList.toggle("error", isError);
   inspectorsStatus.hidden = !message;
@@ -67,6 +98,7 @@ function renderInspectors(names) {
     ...names.map((name) => new Option(name, name)),
   );
   inspectorSelect.value = names.includes(selected) ? selected : "";
+  updateSelectedValueLabel(inspectorSelect);
   const needsInspector = names.length === 0;
   inspectorError.textContent = needsInspector ? "Добавьте инспектора в разделе «Инспекторы»." : "";
   inspectorSelect.removeAttribute("aria-invalid");
@@ -511,6 +543,8 @@ form.addEventListener("submit", (event) => {
 
   renderRegistry(entries);
   form.reset();
+  updateSelectedValueLabel(form.elements.namedItem("category"));
+  updateSelectedValueLabel(inspectorSelect);
   status.textContent = "Объект добавлен в реестр.";
   form.elements.namedItem("registration").focus();
 });
@@ -524,6 +558,7 @@ registryReset.addEventListener("click", () => {
   registryCategory.value = "";
   registryFindings.value = "";
   registrySort.value = "";
+  updateSelectedValueLabel(registryCategory);
   renderRegistryResults();
 });
 

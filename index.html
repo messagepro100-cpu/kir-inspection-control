@@ -111,7 +111,10 @@
             <option>Аттракцион</option>
             <option>Оборудование детской площадки</option>
           </select>
-          <span id="category-error" class="error text-label text-error empty:hidden"></span>
+          <span class="hidden min-w-0 gap-2 has-[>span:not(:empty)]:grid">
+            <span id="inspection-category-text" class="wrap-anywhere text-label font-normal text-on-surface-variant empty:hidden" aria-hidden="true"></span>
+            <span id="category-error" class="error text-label text-error empty:hidden"></span>
+          </span>
         </label>
         <label class="min-w-0 grid content-start gap-2 font-semibold xl:row-span-3 xl:grid-rows-subgrid">Дата инспекции
           <input class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary w-full border-outline bg-surface font-normal aria-invalid:border-error" name="date" placeholder="ДД.ММ.ГГ" inputmode="numeric" required aria-describedby="date-error">
@@ -121,7 +124,10 @@
           <select class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary w-full border-outline bg-surface font-normal aria-invalid:border-error" name="inspector" required aria-describedby="inspector-error">
             <option value="">Выберите инспектора</option>
           </select>
-          <span id="inspector-error" class="error text-label text-error empty:hidden"></span>
+          <span class="hidden min-w-0 gap-2 has-[>span:not(:empty)]:grid">
+            <span id="inspection-inspector-text" class="wrap-anywhere text-label font-normal text-on-surface-variant empty:hidden" aria-hidden="true"></span>
+            <span id="inspector-error" class="error text-label text-error empty:hidden"></span>
+          </span>
         </label>
         <label class="min-w-0 grid content-start gap-2 font-semibold xl:row-span-3 xl:grid-rows-subgrid">Выявленные несоответствия
           <input class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary w-full border-outline bg-surface font-normal aria-invalid:border-error" name="count" type="number" min="0" step="1" inputmode="numeric" required aria-describedby="count-error">
@@ -156,6 +162,7 @@
           <select id="registry-category" autocomplete="off" class="min-h-11 w-full rounded-md border border-outline bg-surface px-4 py-2 font-normal focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary">
             <option value="">Все категории</option>
           </select>
+          <span id="registry-category-text" class="min-w-0 wrap-anywhere text-label font-normal text-on-surface-variant empty:hidden" aria-hidden="true"></span>
         </label>
         <label class="grid min-w-0 content-start gap-2 font-semibold">Несоответствия
           <select id="registry-findings" autocomplete="off" class="min-h-11 w-full rounded-md border border-outline bg-surface px-4 py-2 font-normal focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary">
@@ -202,6 +209,7 @@
           <select class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary w-full border-outline bg-surface font-normal aria-invalid:border-error" name="category">
             <option value="">Все категории</option>
           </select>
+          <span id="report-category-text" class="min-w-0 wrap-anywhere text-label font-normal text-on-surface-variant empty:hidden" aria-hidden="true"></span>
         </label>
         <button class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary self-end cursor-pointer border-transparent bg-primary font-semibold text-on-primary hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60" type="submit">Сформировать отчёт</button>
       </form>
