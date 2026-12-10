@@ -133,7 +133,7 @@
     </section>
     <section class="min-w-0 rounded-xl border border-outline-variant bg-surface p-4 shadow-level-1 sm:p-6" aria-labelledby="inspectors-title">
       <h2 class="mb-4 text-title font-semibold" id="inspectors-title">Инспекторы</h2>
-      <form class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-4" id="inspectors-form" novalidate>
+      <form class="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,1fr)_max-content]" id="inspectors-form" novalidate>
         <label class="min-w-0 grid content-start gap-2 font-semibold">ФИО инспектора
           <input class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary w-full border-outline bg-surface font-normal aria-invalid:border-error" name="name" required aria-describedby="inspectors-status">
         </label>
@@ -141,10 +141,10 @@
       </form>
       <p class="mt-4 text-label [&.error]:text-error" id="inspectors-status" role="status" hidden></p>
       <ul id="inspectors-list" class="registry grid list-none gap-4 [&>li]:min-w-0 [&>li]:rounded-md [&>li]:border [&>li]:border-outline-variant [&>li]:border-s-4 [&>li]:p-4 [&>li]:border-s-primary [&>li]:bg-surface-container [&:not(:empty)]:mt-4
-        [&_form]:grid [&_form]:grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] [&_form]:gap-4 [&_label]:min-w-0 [&_label]:grid [&_label]:content-start [&_label]:gap-2 [&_label]:font-semibold
+        [&_form]:grid [&_form]:grid-cols-1 [&_form]:gap-4 md:[&_form]:grid-cols-[minmax(0,1fr)_repeat(3,max-content)] [&_label]:min-w-0 [&_label]:grid [&_label]:content-start [&_label]:gap-2 [&_label]:font-semibold
         [&_input]:min-h-11 [&_input]:min-w-11 [&_input]:rounded-md [&_input]:border [&_input]:px-4 [&_input]:py-2 [&_input]:focus-visible:outline-3 [&_input]:focus-visible:outline-offset-2 [&_input]:focus-visible:outline-tertiary [&_input]:w-full [&_input]:border-outline [&_input]:bg-surface [&_input]:font-normal [&_input]:aria-invalid:border-error
         [&_button]:min-h-11 [&_button]:min-w-11 [&_button]:rounded-md [&_button]:border [&_button]:px-4 [&_button]:py-2 [&_button]:focus-visible:outline-3 [&_button]:focus-visible:outline-offset-2 [&_button]:focus-visible:outline-tertiary [&_button]:self-end [&_button]:cursor-pointer [&_button]:border-transparent [&_button]:bg-primary [&_button]:font-semibold [&_button]:text-on-primary [&_button]:hover:bg-primary-hover [&_button]:disabled:cursor-not-allowed [&_button]:disabled:opacity-60
-        [&_button[type=button]]:bg-secondary [&_button[type=button]]:text-on-secondary [&_button[type=button]]:hover:bg-secondary-hover" aria-label="Список инспекторов"></ul>
+        [&_button:not([type=submit])]:bg-secondary [&_button:not([type=submit])]:text-on-secondary [&_button:not([type=submit])]:hover:bg-secondary-hover" aria-label="Список инспекторов"></ul>
     </section>
     <section class="min-w-0 rounded-xl border border-outline-variant bg-surface p-4 shadow-level-1 sm:p-6" aria-labelledby="registry-title">
       <h2 class="mb-4 text-title font-semibold" id="registry-title">Объекты</h2>

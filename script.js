@@ -79,7 +79,7 @@ function renderInspectors(names) {
     const label = document.createElement("label");
     label.textContent = "ФИО инспектора";
     const input = document.createElement("input");
-    input.value = name;
+    input.defaultValue = name;
     input.required = true;
     input.setAttribute("aria-describedby", "inspectors-status");
     label.append(input);
@@ -87,17 +87,27 @@ function renderInspectors(names) {
     save.type = "submit";
     save.textContent = "Сохранить";
     save.setAttribute("aria-label", `Сохранить изменения для «${name}»`);
+    const cancel = document.createElement("button");
+    cancel.type = "reset";
+    cancel.textContent = "Отмена";
+    cancel.setAttribute("aria-label", `Отменить изменения для «${name}»`);
     const remove = document.createElement("button");
     remove.type = "button";
     remove.textContent = "Удалить";
     remove.setAttribute("aria-label", `Удалить «${name}»`);
-    editor.append(label, save, remove);
+    editor.append(label, save, cancel, remove);
     item.append(editor);
     inspectorsList.append(item);
 
     editor.addEventListener("submit", (event) => {
       event.preventDefault();
       updateInspectors(name, input);
+    });
+    editor.addEventListener("reset", () => {
+      if (input.hasAttribute("aria-invalid")) {
+        input.removeAttribute("aria-invalid");
+        showInspectorsStatus("");
+      }
     });
     remove.addEventListener("click", () => updateInspectors(name));
     return input;
