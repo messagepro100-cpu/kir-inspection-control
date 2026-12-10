@@ -58,3 +58,8 @@
 - Стиль — Material Design 3: цветовые роли (primary, on-primary, surface, on-surface, outline), отступы кратны 8px, скругления 4/8/12/16/28px, тени по уровням, шкала шрифтов display/headline/title/body/label.
 - Текст читается: контраст к фону не ниже 4.5 : 1.
 - После правки напиши, какие классы добавил и что мне проверить на странице.
+
+## JavaScript
+- Новому элементу, который нужен script.js, давай понятный id по-английски и находи его в script.js по этому id.
+- События подключай в script.js через addEventListener. onclick и другие атрибуты on… в HTML не пиши.
+- Текст на страницу выводи через textContent, не через innerHTML.
