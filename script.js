@@ -406,6 +406,8 @@ for (const option of form.elements.namedItem("category").options) {
 
 reportForm.addEventListener("submit", (event) => {
   event.preventDefault();
+  reportResult.hidden = true;
+  reportPrint.disabled = true;
   reportStatus.textContent = "";
   const start = reportStart.value.trim();
   const end = reportEnd.value.trim();
@@ -452,9 +454,11 @@ reportForm.addEventListener("submit", (event) => {
   renderObjects(document.querySelector("#report-objects-list"), entries);
   document.querySelector("#report-empty").hidden = entries.length > 0;
   reportResult.hidden = false;
+  reportPrint.disabled = false;
 });
 
 reportPrint.addEventListener("click", () => {
+  if (reportResult.hidden || reportPrint.disabled) return;
   document.body.classList.add("printing-report");
   window.print();
 });
