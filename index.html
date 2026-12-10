@@ -148,7 +148,7 @@
     </section>
     <section class="min-w-0 rounded-xl border border-outline-variant bg-surface p-4 shadow-level-1 sm:p-6" aria-labelledby="registry-title">
       <h2 class="mb-4 text-title font-semibold" id="registry-title">Объекты</h2>
-      <div class="mb-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mb-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_repeat(2,minmax(0,1fr))] [&_input]:min-w-11 [&_select]:min-w-11">
         <label class="grid min-w-0 content-start gap-2 font-semibold">Поиск по номеру
           <input id="registry-search" type="search" autocomplete="off" class="min-h-11 w-full rounded-md border border-outline bg-surface px-4 py-2 font-normal focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary">
         </label>
@@ -189,7 +189,7 @@
         <p class="organization-name text-headline font-bold text-primary">ТОО «Качество и Результат»</p>
       </div>
       <h2 class="mb-4 text-title font-semibold" id="report-title">Сводный отчёт по инспекционной деятельности</h2>
-      <form class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-4" id="report-form" novalidate>
+      <form class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-[repeat(2,minmax(0,1fr))_minmax(0,1.5fr)_minmax(0,1.25fr)]" id="report-form" novalidate>
         <label class="min-w-0 grid content-start gap-2 font-semibold">Начальная дата
           <input class="min-h-11 min-w-11 rounded-md border px-4 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary w-full border-outline bg-surface font-normal aria-invalid:border-error" name="start" placeholder="ДД.ММ.ГГ" inputmode="numeric" required aria-describedby="report-start-error">
           <span id="report-start-error" class="error text-label text-error empty:hidden"></span>
