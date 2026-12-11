@@ -246,11 +246,14 @@
     <section class="min-w-0 rounded-xl border border-outline-variant bg-surface p-4 shadow-level-1 sm:p-6" aria-labelledby="feedback-title">
       <h2 class="mb-4 text-title font-semibold" id="feedback-title">Обратная связь</h2>
       <form class="grid grid-cols-1 gap-4 sm:grid-cols-2" id="feedback-form" novalidate>
-        <label class="grid min-w-0 gap-2 font-semibold">Имя
+        <label class="grid min-w-0 gap-2 font-semibold sm:col-span-2">Имя
           <input class="w-full min-h-11 rounded-md border border-outline bg-surface px-4 py-2 font-normal focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary" type="text">
         </label>
-        <label class="grid min-w-0 gap-2 font-semibold">E-mail/Номер
-          <input class="w-full min-h-11 rounded-md border border-outline bg-surface px-4 py-2 font-normal focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary" type="text">
+        <label class="grid min-w-0 gap-2 font-semibold">E-mail
+          <input class="w-full min-h-11 rounded-md border border-outline bg-surface px-4 py-2 font-normal focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary" type="email">
+        </label>
+        <label class="grid min-w-0 gap-2 font-semibold">Номер телефона
+          <input class="w-full min-h-11 rounded-md border border-outline bg-surface px-4 py-2 font-normal focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary" type="tel">
         </label>
         <label class="grid min-w-0 gap-2 font-semibold sm:col-span-2">Сообщение
           <textarea class="w-full min-h-11 resize-y rounded-md border border-outline bg-surface px-4 py-2 font-normal focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary" rows="4"></textarea>
