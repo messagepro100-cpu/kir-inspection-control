@@ -476,6 +476,16 @@ feedbackForm.addEventListener("submit", (event) => {
   feedbackStatus.textContent = "Спасибо, сообщение получено";
 });
 
+// Возвращает сообщение об ошибке для номера объекта.
+function validateRegistration(registration) {
+  if (registration === "") return "Введите заводской или регистрационный номер.";
+  if (registration.length > 100) return "Номер должен содержать не более 100 символов.";
+  if (registration.length < 3 || !/^[А-Яа-яЁёA-Za-z0-9]+(?:-[А-Яа-яЁёA-Za-z0-9]+)*$/.test(registration)) {
+    return "Введите минимум 3 символа: русские или английские буквы, цифры. Дефис ставьте только между буквами или цифрами.";
+  }
+  return "";
+}
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   status.textContent = "";
@@ -488,10 +498,7 @@ form.addEventListener("submit", (event) => {
   const day = String(today.getDate()).padStart(2, "0");
   const todayKey = `${today.getFullYear()}-${month}-${day}`;
   const errors = {
-    registration: !entry.registration ? "Введите заводской или регистрационный номер."
-      : entry.registration.length >= 3 && /^[А-Яа-яЁёA-Za-z0-9]+(?:-[А-Яа-яЁёA-Za-z0-9]+)*$/.test(entry.registration)
-        ? ""
-        : "Введите минимум 3 символа: русские или английские буквы, цифры. Дефис ставьте только между буквами или цифрами.",
+    registration: validateRegistration(entry.registration),
     category: entry.category ? "" : "Выберите категорию.",
     date: !dateKey ? "Введите корректную дату в формате ДД.ММ.ГГ."
       : dateKey > todayKey ? "Дата инспекции не может быть позже сегодняшней" : "",
