@@ -467,6 +467,15 @@ window.addEventListener("afterprint", () => {
   document.body.classList.remove("printing-report");
 });
 
+const feedbackForm = document.getElementById("feedback-form");
+const feedbackStatus = document.getElementById("feedback-status");
+
+feedbackForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  feedbackForm.reset();
+  feedbackStatus.textContent = "Спасибо, сообщение получено";
+});
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   status.textContent = "";

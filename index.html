@@ -243,6 +243,22 @@
         <figcaption class="mt-2 text-label text-on-surface-variant">Интерфейс информационной системы KIR Inspection Control</figcaption>
       </figure>
     </section>
+    <section class="min-w-0 rounded-xl border border-outline-variant bg-surface p-4 shadow-level-1 sm:p-6" aria-labelledby="feedback-title">
+      <h2 class="mb-4 text-title font-semibold" id="feedback-title">Обратная связь</h2>
+      <form class="grid grid-cols-1 gap-4 sm:grid-cols-2" id="feedback-form" novalidate>
+        <label class="grid min-w-0 gap-2 font-semibold">Имя
+          <input class="w-full min-h-11 rounded-md border border-outline bg-surface px-4 py-2 font-normal focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary" type="text">
+        </label>
+        <label class="grid min-w-0 gap-2 font-semibold">E-mail/Номер
+          <input class="w-full min-h-11 rounded-md border border-outline bg-surface px-4 py-2 font-normal focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary" type="text">
+        </label>
+        <label class="grid min-w-0 gap-2 font-semibold sm:col-span-2">Сообщение
+          <textarea class="w-full min-h-11 resize-y rounded-md border border-outline bg-surface px-4 py-2 font-normal focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary" rows="4"></textarea>
+        </label>
+        <button class="min-h-11 min-w-11 cursor-pointer rounded-md border border-transparent bg-primary px-4 py-2 font-semibold text-on-primary hover:bg-primary-hover focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-tertiary sm:justify-self-start" type="submit">Отправить</button>
+      </form>
+      <p class="text-label font-semibold text-primary [&:not(:empty)]:mt-4" id="feedback-status" role="status"></p>
+    </section>
   </main>
   <footer class="container mx-auto w-[min(100%-32px,1100px)] pb-6 text-label text-on-surface-variant">Учебный проект для демонстрационных данных</footer>
 </body>
