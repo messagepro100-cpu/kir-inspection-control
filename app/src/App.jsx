@@ -1,3 +1,4 @@
+import Header from './components/Header.jsx'
 import InspectionCard from './components/InspectionCard.jsx'
 import './App.css'
 
@@ -13,9 +14,10 @@ export default function App() {
   return (
     <main className="min-h-screen bg-surface px-4 py-8 sm:px-8">
       <section className="mx-auto max-w-5xl">
-        <h1 className="mb-6 text-2xl font-bold text-primary sm:text-3xl">
-          Реестр объектов инспекции на React
-        </h1>
+        <Header
+          title="Реестр объектов инспекции на React"
+         subtitle="ТОО «Качество и Результат» — реестр объектов инспекции"
+        />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {inspections.map((inspection) => (
             <InspectionCard
