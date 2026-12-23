@@ -3,6 +3,7 @@
 const storageKey = "kir.inspections";
 const inspectorsKey = "kir.inspectors";
 const form = document.querySelector("#inspection-form");
+const registrationInput = document.getElementById("registration");
 const inspectorSelect = form.elements.namedItem("inspector");
 const inspectorError = document.querySelector("#inspector-error");
 const inspectorsForm = document.querySelector("#inspectors-form");
@@ -488,6 +489,13 @@ function validateRegistration(registration) {
   return "";
 }
 
+// Проверяет уникальность номера в загруженном реестре.
+function duplicateError(registration, entries) {
+  const registrationKey = registration.toLowerCase();
+  return entries.some((item) => item.registration.toLowerCase() === registrationKey)
+    ? "Объект с таким номером уже есть в реестре." : "";
+}
+
 // Проверяет выбор по свежему списку и обновляет устаревшие варианты.
 function validateInspector(name) {
   const names = readInspectors();
@@ -498,6 +506,63 @@ function validateInspector(name) {
     : "Выберите инспектора из списка.";
 }
 
+// Проверяет дату инспекции по местному календарю.
+function validateInspectionDate(value) {
+  if (value === "") return "Введите дату инспекции.";
+  const dateKey = inspectionDateKey(value);
+  if (!dateKey) return "Введите корректную дату в формате ДД.ММ.ГГ.";
+  const today = new Date();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+  const todayKey = `${today.getFullYear()}-${month}-${day}`;
+  return dateKey > todayKey ? "Дата инспекции не может быть позже сегодняшней." : "";
+}
+
+// Проверяет количество несоответствий.
+function validateCount(value) {
+  const count = Number(value);
+  return /^\d+$/.test(value) && !Number.isNaN(count) && count <= 10000
+    ? "" : "Введите целое число от 0 до 10 000.";
+}
+
+const validators = {
+  registration: validateRegistration,
+  category: (value) => allowedCategories.has(value) ? "" : "Выберите категорию из списка.",
+  date: validateInspectionDate,
+  inspector: validateInspector,
+  count: validateCount,
+};
+
+// Показывает сообщение под полем и выделяет его рамкой.
+function setFieldError(input, message) {
+  document.getElementById(`${input.name}-error`).textContent = message;
+  if (message) input.setAttribute("aria-invalid", "true");
+  else input.removeAttribute("aria-invalid");
+}
+
+// Повторно проверяет только исправляемое поле без переноса фокуса.
+function recheckField(event) {
+  const input = event.target;
+  if (!input.hasAttribute("aria-invalid")) return;
+  const value = input.value.trim();
+  try {
+    let message = validators[input.name](value);
+    if (input === registrationInput && !message) {
+      message = duplicateError(value, readRegistry().entries);
+    }
+    setFieldError(input, message);
+  } catch (error) {
+    if (input === inspectorSelect) showInspectorsStorageError(error, "загрузить список инспекторов");
+    else showStorageError(error, "загрузить реестр");
+  }
+}
+
+for (const [key] of fields) {
+  const input = form.elements.namedItem(key);
+  input.addEventListener("input", recheckField);
+  input.addEventListener("change", recheckField);
+}
+
 // Проверяет поля формы перед добавлением объекта в реестр.
 form.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -505,24 +570,16 @@ form.addEventListener("submit", (event) => {
   const entry = Object.fromEntries(fields.map(([key]) => [
     key, form.elements.namedItem(key).value.trim(),
   ]));
-  const dateKey = inspectionDateKey(entry.date);
-  const today = new Date();
-  const month = String(today.getMonth() + 1).padStart(2, "0");
-  const day = String(today.getDate()).padStart(2, "0");
-  const todayKey = `${today.getFullYear()}-${month}-${day}`;
-  const count = Number(entry.count);
-  const errors = {
-    registration: validateRegistration(entry.registration),
-    category: allowedCategories.has(entry.category) ? "" : "Выберите категорию из списка.",
-    date: entry.date === "" ? "Введите дату инспекции."
-      : !dateKey ? "Введите корректную дату в формате ДД.ММ.ГГ."
-      : dateKey > todayKey ? "Дата инспекции не может быть позже сегодняшней." : "",
-    count: /^\d+$/.test(entry.count) && !Number.isNaN(count) && count <= 10000
-      ? "" : "Введите целое число от 0 до 10 000.",
-  };
+  const errors = {};
+  let saved;
+  try {
+    saved = readRegistry();
+  } catch (error) {
+    showStorageError(error, "загрузить реестр");
+  }
 
   try {
-    errors.inspector = validateInspector(entry.inspector);
+    errors.inspector = validators.inspector(entry.inspector);
   } catch (error) {
     status.textContent = "Не удалось сохранить объект. Проверьте список в разделе «Инспекторы».";
     showInspectorsStorageError(error, "загрузить список инспекторов");
@@ -532,13 +589,12 @@ form.addEventListener("submit", (event) => {
   let firstInvalid;
   for (const [key] of fields) {
     const input = form.elements.namedItem(key);
-    document.getElementById(`${key}-error`).textContent = errors[key];
-    if (errors[key]) {
-      input.setAttribute("aria-invalid", "true");
-      firstInvalid ??= input;
-    } else {
-      input.removeAttribute("aria-invalid");
+    if (input !== inspectorSelect) errors[key] = validators[key](entry[key]);
+    if (input === registrationInput && !errors[key] && saved) {
+      errors[key] = duplicateError(entry.registration, saved.entries);
     }
+    setFieldError(input, errors[key]);
+    if (errors[key]) firstInvalid ??= input;
   }
 
   if (firstInvalid) {
@@ -546,19 +602,10 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
+  if (!saved) return;
   entry.count = entry.count.replace(/^0+(?=\d)/, "");
-  let entries;
+  const entries = saved.entries;
   try {
-    const saved = readRegistry();
-    entries = saved.entries;
-    const registrationKey = entry.registration.toLowerCase();
-    if (entries.some((item) => item.registration.toLowerCase() === registrationKey)) {
-      const registration = form.elements.namedItem("registration");
-      document.querySelector("#registration-error").textContent = "Объект с таким номером уже есть в реестре.";
-      registration.setAttribute("aria-invalid", "true");
-      registration.focus();
-      return;
-    }
     entries.push(entry);
     if (saved.damagedRecord !== undefined) {
       localStorage.setItem(`${storageKey}.backup.${Date.now()}`, saved.damagedRecord);
@@ -574,7 +621,7 @@ form.addEventListener("submit", (event) => {
   updateSelectedValueLabel(form.elements.namedItem("category"));
   updateSelectedValueLabel(inspectorSelect);
   status.textContent = "Объект добавлен в реестр.";
-  form.elements.namedItem("registration").focus();
+  registrationInput.focus();
 });
 
 registrySearch.addEventListener("input", renderRegistryResults);
