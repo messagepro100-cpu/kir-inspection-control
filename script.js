@@ -510,13 +510,15 @@ form.addEventListener("submit", (event) => {
   const month = String(today.getMonth() + 1).padStart(2, "0");
   const day = String(today.getDate()).padStart(2, "0");
   const todayKey = `${today.getFullYear()}-${month}-${day}`;
+  const count = Number(entry.count);
   const errors = {
     registration: validateRegistration(entry.registration),
     category: allowedCategories.has(entry.category) ? "" : "Выберите категорию из списка.",
     date: entry.date === "" ? "Введите дату инспекции."
       : !dateKey ? "Введите корректную дату в формате ДД.ММ.ГГ."
       : dateKey > todayKey ? "Дата инспекции не может быть позже сегодняшней." : "",
-    count: /^\d+$/.test(entry.count) ? "" : "Введите целое число от 0.",
+    count: /^\d+$/.test(entry.count) && !Number.isNaN(count) && count <= 10000
+      ? "" : "Введите целое число от 0 до 10 000.",
   };
 
   try {
