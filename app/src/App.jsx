@@ -22,6 +22,13 @@ export default function App() {
     setInspections(previous => [...previous, inspection])
   }
 
+  // Удаляет объект по регистрационному номеру.
+  function deleteInspection(registrationNumber) {
+    setInspections(previous =>
+      previous.filter(inspection => inspection.registrationNumber !== registrationNumber)
+    )
+  }
+
   return (
     <main className="min-h-screen bg-surface px-4 py-8 sm:px-8">
       <section className="mx-auto max-w-5xl">
@@ -50,6 +57,7 @@ export default function App() {
                 registrationNumber={inspection.registrationNumber}
                 category={inspection.category}
                 nonconformityCount={inspection.nonconformityCount}
+                onDelete={deleteInspection}
               />
             ))}
           </div>
