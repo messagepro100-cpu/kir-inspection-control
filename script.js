@@ -79,20 +79,125 @@ function showInspectorsStatus(message, isError = false) {
   inspectorsStatus.textContent = message;
 }
 
-function readInspectors() {
-  const raw = localStorage.getItem(inspectorsKey);
-  if (raw === null) return [];
-
-  const names = JSON.parse(raw);
-  if (!Array.isArray(names) || !names.every((name) =>
-    typeof name === "string" && name !== "" && name === name.trim()
-  ) || new Set(names).size !== names.length) {
-    throw new SyntaxError();
-  }
-  return names;
+// Возвращает ФИО из старой строки или записи с контактами.
+function getInspectorName(record) {
+  return typeof record === "string" ? record : record?.name;
 }
 
-function renderInspectors(names) {
+// Читает оба формата без перезаписи старых записей.
+function readInspectorRecords() {
+  const records = JSON.parse(localStorage.getItem(inspectorsKey) ?? "[]");
+  if (!Array.isArray(records)) throw new SyntaxError();
+  const names = new Set();
+  for (const record of records) {
+    const name = getInspectorName(record);
+    if (typeof name !== "string" || !name || name !== name.trim() || names.has(name)
+      || (typeof record !== "string" && [record.email, record.phone].some(
+        value => value !== undefined && typeof value !== "string"
+      ))) throw new SyntaxError();
+    names.add(name);
+  }
+  return records;
+}
+
+// Оставляет прежний список ФИО для формы объекта.
+function readInspectors() {
+  return readInspectorRecords().map(getInspectorName);
+}
+
+// Форматирует номер, не отбрасывая лишние цифры и неверный код.
+function formatInspectorPhone(value) {
+  if (!/^[+\d ()-]*$/.test(value)) return value;
+  const digits = value.replace(/\D/g, "");
+  if (!digits.startsWith("7")) return value;
+  let phone = "+7";
+  if (digits.length > 1) phone += " (" + digits.slice(1, 4);
+  if (digits.length > 4) phone += ") " + digits.slice(4, 7);
+  if (digits.length > 7) phone += "-" + digits.slice(7, 9);
+  if (digits.length > 9) phone += "-" + digits.slice(9);
+  return phone;
+}
+
+// Проверяет одно поле в обеих формах инспектора.
+function inspectorFieldMessage(input) {
+  const value = input.value.trim();
+  if (input.name === "name") {
+    const valid = value.length <= 100 && /\p{L}/u.test(value)
+      && /^(?:[ -]|(?=\p{L})[\p{Script=Cyrillic}\p{Script=Latin}])+$/u.test(value);
+    return valid ? "" : "Введите ФИО без цифр и специальных символов";
+  }
+  if (input.name === "email") {
+    const valid = value.includes("@") && !input.validity.typeMismatch
+      && /^[^@\s.]+(?:\.[^@\s.]+)*@[^@\s.]+(?:\.[^@\s.]+)+$/.test(value);
+    return valid ? "" : "Введите корректный адрес электронной почты, например name@mail.kz";
+  }
+  return /^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/.test(formatInspectorPhone(value))
+    ? "" : "Введите номер телефона полностью: +7 (XXX) XXX-XX-XX";
+}
+
+// Показывает сообщение у конкретного экземпляра поля.
+function showInspectorError(input, message) {
+  document.getElementById(input.getAttribute("aria-describedby")).textContent = message;
+  if (message) input.setAttribute("aria-invalid", "true");
+  else input.removeAttribute("aria-invalid");
+}
+
+// Сохраняет позицию курсора относительно цифр при правке номера.
+function maskInspectorPhone(input) {
+  const position = input.selectionStart;
+  const before = input.value.slice(0, position);
+  const formatted = formatInspectorPhone(input.value);
+  if (formatted === input.value) return;
+  input.value = formatted;
+  const cursor = formatInspectorPhone(before).length;
+  input.setSelectionRange(cursor, cursor);
+}
+
+// Подключает проверку, исправление ошибок и отмену изменений.
+function bindInspectorForm(editor, previous) {
+  const inputs = editor.querySelectorAll("input");
+  for (const input of inputs) {
+    input.addEventListener("input", () => {
+      if (input.name === "phone") maskInspectorPhone(input);
+      if (input.hasAttribute("aria-invalid")) showInspectorError(input, inspectorFieldMessage(input));
+    });
+  }
+  editor.addEventListener("reset", () => {
+    for (const input of inputs) showInspectorError(input, "");
+  });
+  editor.addEventListener("submit", (event) => {
+    event.preventDefault();
+    showInspectorsStatus("");
+    const record = {};
+    for (const input of inputs) {
+      record[input.name] = input.value.trim();
+      showInspectorError(input, inspectorFieldMessage(input));
+    }
+    record.phone = formatInspectorPhone(record.phone);
+    updateInspectors(previous, editor, record);
+  });
+}
+
+// Копирует разметку полей с отдельными идентификаторами и значениями.
+function appendInspectorFields(editor, record, index) {
+  for (const source of inspectorsForm.querySelectorAll("label")) {
+    const label = source.cloneNode(true);
+    const input = label.querySelector("input");
+    const error = label.querySelector("span");
+    input.id += "-" + index;
+    error.id = input.id + "-error";
+    input.setAttribute("aria-describedby", error.id);
+    input.removeAttribute("aria-invalid");
+    error.textContent = "";
+    input.defaultValue = input.name === "name" ? getInspectorName(record) : record[input.name] ?? "";
+    input.value = input.defaultValue;
+    editor.append(label);
+  }
+}
+
+// Обновляет выбор ФИО и формы редактирования.
+function renderInspectors(records) {
+  const names = records.map(getInspectorName);
   const selected = inspectorSelect.value;
   inspectorSelect.replaceChildren(
     new Option("Выберите инспектора", "", true),
@@ -105,17 +210,11 @@ function renderInspectors(names) {
   inspectorSelect.removeAttribute("aria-invalid");
 
   inspectorsList.replaceChildren();
-  return names.map((name) => {
+  return names.map((name, index) => {
     const item = document.createElement("li");
     const editor = document.createElement("form");
     editor.noValidate = true;
-    const label = document.createElement("label");
-    label.textContent = "ФИО инспектора";
-    const input = document.createElement("input");
-    input.defaultValue = name;
-    input.required = true;
-    input.setAttribute("aria-describedby", "inspectors-status");
-    label.append(input);
+    appendInspectorFields(editor, records[index], index);
     const save = document.createElement("button");
     save.type = "submit";
     save.textContent = "Сохранить";
@@ -128,22 +227,13 @@ function renderInspectors(names) {
     remove.type = "button";
     remove.textContent = "Удалить";
     remove.setAttribute("aria-label", `Удалить «${name}»`);
-    editor.append(label, save, cancel, remove);
+    editor.append(save, cancel, remove);
     item.append(editor);
     inspectorsList.append(item);
 
-    editor.addEventListener("submit", (event) => {
-      event.preventDefault();
-      updateInspectors(name, input);
-    });
-    editor.addEventListener("reset", () => {
-      if (input.hasAttribute("aria-invalid")) {
-        input.removeAttribute("aria-invalid");
-        showInspectorsStatus("");
-      }
-    });
+    bindInspectorForm(editor, name);
     remove.addEventListener("click", () => updateInspectors(name));
-    return input;
+    return editor.elements.namedItem("name");
   });
 }
 
@@ -157,62 +247,54 @@ function showInspectorsStorageError(error, action) {
   showStorageError(error, action, inspectorsStatus);
 }
 
-function updateInspectors(previous, input) {
-  const name = input?.value.trim();
-  input?.removeAttribute("aria-invalid");
-  if (input && !name) {
-    showInspectorsStatus("Введите ФИО инспектора.", true);
-    input.setAttribute("aria-invalid", "true");
-    input.focus();
-    return;
-  }
-
-  let names;
+// Проверяет уникальность ФИО и сохраняет только корректные изменения.
+function updateInspectors(previous, editor, record) {
+  let records;
   let index;
   try {
-    names = readInspectors();
+    records = readInspectorRecords();
+    const names = records.map(getInspectorName);
     index = names.indexOf(previous);
     if (previous && index === -1) {
-      renderInspectors(names);
       showInspectorsStatus("Этот вариант уже изменился в другой вкладке.", true);
-      inspectorName.focus();
       return;
     }
-    if (name !== previous && names.includes(name)) {
-      showInspectorsStatus("Такой инспектор уже есть в списке.", true);
-      input.setAttribute("aria-invalid", "true");
-      input.focus();
-      return;
+    if (editor) {
+      if (record.name !== previous && names.includes(record.name)) {
+        showInspectorError(editor.elements.namedItem("name"), "Такой инспектор уже есть в списке.");
+      }
+      const firstInvalid = editor.querySelector('[aria-invalid="true"]');
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+      if (previous) records[index] = record;
+      else records.push(record);
+    } else {
+      records.splice(index, 1);
     }
-
-    if (!previous) names.push(name);
-    else if (input) names[index] = name;
-    else names.splice(index, 1);
-    localStorage.setItem(inspectorsKey, JSON.stringify(names));
+    localStorage.setItem(inspectorsKey, JSON.stringify(records));
   } catch (error) {
     showInspectorsStorageError(error, "сохранить список инспекторов");
     return;
   }
 
-  const inputs = renderInspectors(names);
-  if (!previous) inspectorName.value = "";
+  const inputs = renderInspectors(records);
+  if (!previous) inspectorsForm.reset();
   showInspectorsStatus("Список инспекторов сохранён.");
-  (input && previous ? inputs[index] : inspectorName).focus();
+  (editor && previous ? inputs[index] : inspectorName).focus();
 }
 
 function refreshInspectors() {
   try {
-    renderInspectors(readInspectors());
+    renderInspectors(readInspectorRecords());
     showInspectorsStatus("");
   } catch (error) {
     showInspectorsStorageError(error, "загрузить список инспекторов");
   }
 }
 
-inspectorsForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  updateInspectors(undefined, inspectorName);
-});
+bindInspectorForm(inspectorsForm);
 
 function readRegistry() {
   const raw = localStorage.getItem(storageKey);
@@ -500,7 +582,7 @@ function duplicateError(registration, entries) {
 function validateInspector(name) {
   const names = readInspectors();
   if (names.includes(name)) return "";
-  renderInspectors(names);
+  renderInspectors(readInspectorRecords());
   return names.length === 0
     ? "Добавьте инспектора в разделе «Инспекторы»."
     : "Выберите инспектора из списка.";
