@@ -5,6 +5,7 @@ const inspections = [
   { registrationNumber: 'L-101', category: 'Лифт', nonconformityCount: 2 },
   { registrationNumber: 'L-102', category: 'Лифт', nonconformityCount: 0 },
   { registrationNumber: 'A-201', category: 'Аттракцион', nonconformityCount: 3 },
+  { registrationNumber: 'E-301', category: 'Эскалатор', nonconformityCount: 1 },
 ]
 
 // Выводит заголовок реестра и карточки всех объектов.
@@ -18,7 +19,7 @@ export default function App() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {inspections.map((inspection) => (
             <InspectionCard
-              key={inspection.registrationNumber}
+            key={inspection.registrationNumber}
               registrationNumber={inspection.registrationNumber}
               category={inspection.category}
               nonconformityCount={inspection.nonconformityCount}
