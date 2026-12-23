@@ -397,8 +397,10 @@ for (const input of [dateInput, reportStart, reportEnd]) {
   input.addEventListener("input", formatDateInput);
 }
 
+const allowedCategories = new Set();
 for (const option of form.elements.namedItem("category").options) {
   if (option.value) {
+    allowedCategories.add(option.value);
     reportCategory.append(option.cloneNode(true));
     registryCategory.append(option.cloneNode(true));
   }
@@ -486,6 +488,17 @@ function validateRegistration(registration) {
   return "";
 }
 
+// Проверяет выбор по свежему списку и обновляет устаревшие варианты.
+function validateInspector(name) {
+  const names = readInspectors();
+  if (names.includes(name)) return "";
+  renderInspectors(names);
+  return names.length === 0
+    ? "Добавьте инспектора в разделе «Инспекторы»."
+    : "Выберите инспектора из списка.";
+}
+
+// Проверяет поля формы перед добавлением объекта в реестр.
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   status.textContent = "";
@@ -499,14 +512,20 @@ form.addEventListener("submit", (event) => {
   const todayKey = `${today.getFullYear()}-${month}-${day}`;
   const errors = {
     registration: validateRegistration(entry.registration),
-    category: entry.category ? "" : "Выберите категорию.",
-    date: !dateKey ? "Введите корректную дату в формате ДД.ММ.ГГ."
-      : dateKey > todayKey ? "Дата инспекции не может быть позже сегодняшней" : "",
-    inspector: entry.inspector ? "" : inspectorSelect.options.length > 1
-      ? "Выберите инспектора."
-      : "Добавьте инспектора в разделе «Инспекторы».",
+    category: allowedCategories.has(entry.category) ? "" : "Выберите категорию из списка.",
+    date: entry.date === "" ? "Введите дату инспекции."
+      : !dateKey ? "Введите корректную дату в формате ДД.ММ.ГГ."
+      : dateKey > todayKey ? "Дата инспекции не может быть позже сегодняшней." : "",
     count: /^\d+$/.test(entry.count) ? "" : "Введите целое число от 0.",
   };
+
+  try {
+    errors.inspector = validateInspector(entry.inspector);
+  } catch (error) {
+    status.textContent = "Не удалось сохранить объект. Проверьте список в разделе «Инспекторы».";
+    showInspectorsStorageError(error, "загрузить список инспекторов");
+    errors.inspector = inspectorsStatus.textContent;
+  }
 
   let firstInvalid;
   for (const [key] of fields) {
@@ -528,14 +547,6 @@ form.addEventListener("submit", (event) => {
   entry.count = entry.count.replace(/^0+(?=\d)/, "");
   let entries;
   try {
-    const names = readInspectors();
-    if (!names.includes(entry.inspector)) {
-      renderInspectors(names);
-      inspectorError.textContent = "Выберите инспектора из актуального списка.";
-      inspectorSelect.setAttribute("aria-invalid", "true");
-      inspectorSelect.focus();
-      return;
-    }
     const saved = readRegistry();
     entries = saved.entries;
     const registrationKey = entry.registration.toLowerCase();
@@ -552,12 +563,7 @@ form.addEventListener("submit", (event) => {
     }
     localStorage.setItem(storageKey, JSON.stringify(entries));
   } catch (error) {
-    if (error instanceof SyntaxError) {
-      status.textContent = "Не удалось сохранить объект. Проверьте список в разделе «Инспекторы».";
-      showInspectorsStorageError(error, "загрузить список инспекторов");
-    } else {
-      showStorageError(error, "сохранить объект");
-    }
+    showStorageError(error, "сохранить объект");
     return;
   }
 
